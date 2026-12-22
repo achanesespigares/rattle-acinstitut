@@ -1,0 +1,196 @@
+{
+ "titulo": "La búsqueda binaria",
+ "etiqueta": "while · dos promesas",
+ "idea": "En lo que corre, un tramo que se encoge. En lo que se demuestra, la razón por la que se puede encoger.",
+ "codigo": "#[total]\npub fn search(items: &[u32], key: u32) -> Option<usize>\n    requires { specs.IsSorted items.now }\n    ensures hit { (i : ℕ) → result ≡ Some i → item_at items.now i ≡ Some key }\n    ensures miss { result ≡ None → (i : ℕ) → item_at items.now i ≢ Some key }\n{\n    let mut low = 0;\n    let mut high = items.len();\n    while low < high {\n        let mid = low + (high - low) / 2;\n        if items[mid] == key {\n            return Some(mid);\n        }\n        if items[mid] < key {\n            low = mid + 1;\n        } else {\n            high = mid;\n        }\n    }\n    None\n}\n",
+ "pasos": [
+  {
+   "linea": 3,
+   "nota": "La lista tiene que estar ordenada. Sin eso, descartar una mitad no tendría sentido.",
+   "hechos": [
+    "items está ordenada"
+   ],
+   "metas": []
+  },
+  {
+   "linea": 8,
+   "nota": "Al empezar no se ha descartado nada: el tramo es la lista entera.",
+   "hechos": [
+    "items está ordenada",
+    "la clave no está antes de low",
+    "la clave no está desde high en adelante",
+    "high ≤ length items"
+   ],
+   "metas": [
+    {
+     "n": "vale al entrar",
+     "t": "no hay nada antes de 0 ni desde length items",
+     "e": "ok",
+     "por": "at_start"
+    }
+   ],
+   "memoria": [
+    [
+     "low",
+     "0"
+    ],
+    [
+     "high",
+     "7"
+    ],
+    [
+     "tramo",
+     "[2, 5, 8, 12, 16, 23, 38]"
+    ]
+   ]
+  },
+  {
+   "linea": 10,
+   "nota": "El punto medio del capítulo 5: no desborda y cae dentro del tramo.",
+   "hechos": [
+    "items está ordenada",
+    "la clave no está antes de low",
+    "la clave no está desde high en adelante",
+    "high ≤ length items",
+    "low < high"
+   ],
+   "metas": [
+    {
+     "n": "la suma cabe",
+     "t": "low + (high - low) / 2 < high",
+     "e": "ok",
+     "por": "omega"
+    },
+    {
+     "n": "mid está dentro",
+     "t": "mid < length items",
+     "e": "ok",
+     "por": "omega"
+    }
+   ],
+   "memoria": [
+    [
+     "low",
+     "0"
+    ],
+    [
+     "high",
+     "7"
+    ],
+    [
+     "mid",
+     "3"
+    ],
+    [
+     "items[mid]",
+     "12"
+    ]
+   ]
+  },
+  {
+   "linea": 15,
+   "nota": "12 es menor que 23. Como la lista está ordenada, todo lo que hay hasta `mid` también lo es: se descarta.",
+   "hechos": [
+    "items está ordenada",
+    "la clave no está antes de low",
+    "la clave no está desde high en adelante",
+    "high ≤ length items"
+   ],
+   "metas": [
+    {
+     "n": "se conserva",
+     "t": "la clave no está antes de mid + 1",
+     "e": "ok",
+     "por": "drop_left"
+    },
+    {
+     "n": "el tramo se acorta",
+     "t": "high - (mid + 1) < high - low",
+     "e": "ok",
+     "por": "omega"
+    }
+   ],
+   "memoria": [
+    [
+     "low",
+     "4"
+    ],
+    [
+     "high",
+     "7"
+    ],
+    [
+     "tramo",
+     "[16, 23, 38]"
+    ]
+   ]
+  },
+  {
+   "linea": 12,
+   "nota": "`items[5]` es 23. Encontrada, y la promesa `hit` es justo lo que acaba de comprobar el `if`.",
+   "hechos": [
+    "items está ordenada",
+    "la clave no está antes de low",
+    "la clave no está desde high en adelante",
+    "high ≤ length items",
+    "items[mid] ≡ key"
+   ],
+   "metas": [
+    {
+     "n": "hit",
+     "t": "item_at items mid ≡ Some key",
+     "e": "ok",
+     "por": "del if"
+    }
+   ],
+   "memoria": [
+    [
+     "low",
+     "4"
+    ],
+    [
+     "high",
+     "7"
+    ],
+    [
+     "mid",
+     "5"
+    ],
+    [
+     "items[mid]",
+     "23"
+    ],
+    [
+     "result",
+     "Some(5)"
+    ]
+   ]
+  },
+  {
+   "linea": 20,
+   "nota": "Con 23 no se llega aquí, pero hay que demostrarlo igual. Si el tramo se vacía, no queda sitio donde pueda estar la clave.",
+   "hechos": [
+    "items está ordenada",
+    "la clave no está antes de low",
+    "la clave no está desde high en adelante",
+    "high ≤ length items",
+    "high ≤ low"
+   ],
+   "metas": [
+    {
+     "n": "miss",
+     "t": "la clave no está en items",
+     "e": "ok",
+     "por": "not_there"
+    }
+   ],
+   "memoria": [
+    [
+     "result",
+     "Some(5)"
+    ]
+   ]
+  }
+ ],
+ "entrada": "items = [2, 5, 8, 12, 16, 23, 38], key = 23"
+}

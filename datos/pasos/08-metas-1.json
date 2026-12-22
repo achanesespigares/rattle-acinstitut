@@ -1,0 +1,34 @@
+{
+ "titulo": "La meta de max, a mano",
+ "etiqueta": "elim · grind",
+ "idea": "Dentro de los puntos de interrogación está lo que falta. AnTT contesta qué se sabe y qué se pide en cada uno.",
+ "lengua": "AnTT",
+ "crudo": true,
+ "codigo": "returns : (x y r : ℕ)\n    → ((x < y) × (r ≡ y)) ⊎ ((y ≤ x) × (r ≡ x))\n    → r ≡ larger x y\nreturns x y r rama = elim rama [\n    inl sube ↦ grind\n  | inr baja ↦ grind ]\n",
+ "pasos": [
+  {
+   "linea": 4,
+   "nota": "Un `?` es un hueco. Encima de `⊢` está lo que se sabe. `rama` cuenta lo que pasó en el `if`: o bien `x < y` y el resultado es `y`, o bien `y ≤ x` y es `x`.",
+   "codigo": "returns : (x y r : ℕ)\n    → ((x < y) × (r ≡ y)) ⊎ ((y ≤ x) × (r ≡ x))\n    → r ≡ larger x y\nreturns x y r rama = ?\n",
+   "crudo": "goal ? in `returns`\n    x : ℕ\n    y : ℕ\n    r : ℕ\n    rama : x < y × r ≡ y ⊎ y ≤ x × r ≡ x\n  ⊢ r ≡ larger x y"
+  },
+  {
+   "linea": 5,
+   "nota": "`elim` parte `rama` en sus dos casos, como un `match`. Ahora hay dos huecos con nombre, y en cada uno se sabe **qué** rama se tomó.",
+   "codigo": "returns : (x y r : ℕ)\n    → ((x < y) × (r ≡ y)) ⊎ ((y ≤ x) × (r ≡ x))\n    → r ≡ larger x y\nreturns x y r rama = elim rama [\n    inl sube ↦ ?una\n  | inr baja ↦ ?otra ]\n",
+   "crudo": "goal ?una in `returns`\n    x : ℕ\n    y : ℕ\n    r : ℕ\n    rama : x < y × r ≡ y ⊎ y ≤ x × r ≡ x\n    sube : x < y × r ≡ y\n  ⊢ r ≡ larger x y\n\ngoal ?otra in `returns`\n    x : ℕ\n    y : ℕ\n    r : ℕ\n    rama : x < y × r ≡ y ⊎ y ≤ x × r ≡ x\n    baja : y ≤ x × r ≡ x\n  ⊢ r ≡ larger x y"
+  },
+  {
+   "linea": 5,
+   "nota": "`grind` cierra el primero: con `x < y`, `larger x y` es `y`, y `r` también.",
+   "codigo": "returns : (x y r : ℕ)\n    → ((x < y) × (r ≡ y)) ⊎ ((y ≤ x) × (r ≡ x))\n    → r ≡ larger x y\nreturns x y r rama = elim rama [\n    inl sube ↦ grind\n  | inr baja ↦ ?otra ]\n",
+   "crudo": "goal ?otra in `returns`\n    x : ℕ\n    y : ℕ\n    r : ℕ\n    rama : x < y × r ≡ y ⊎ y ≤ x × r ≡ x\n    baja : y ≤ x × r ≡ x\n  ⊢ r ≡ larger x y"
+  },
+  {
+   "linea": 6,
+   "nota": "Y el segundo. AnTT acepta la definición: esto es una demostración.",
+   "codigo": "returns : (x y r : ℕ)\n    → ((x < y) × (r ≡ y)) ⊎ ((y ≤ x) × (r ≡ x))\n    → r ≡ larger x y\nreturns x y r rama = elim rama [\n    inl sube ↦ grind\n  | inr baja ↦ grind ]\n",
+   "crudo": "Aceptado: no queda ninguna meta.\n"
+  }
+ ]
+}

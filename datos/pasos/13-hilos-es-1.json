@@ -1,0 +1,142 @@
+{
+ "titulo": "Una escritura que se queda corta",
+ "etiqueta": "always io · bucle",
+ "idea": "`write` puede escribir solo una parte de lo que se le da. El contrato habla del historial de llamadas al sistema.",
+ "codigo": "fn write_all(mut bytes: &[u8]) -> Result<(), Errno>\n    requires io { specs.Behind io.old bytes.now × (length bytes.now ≤ 4096) }\n    always io { specs.Own specs.Copying io.log }\n    ensures io { elim result [ Ok _ ↦ specs.Behind io.new [] | Err _ ↦ specs.HasFailed io.new ] }\n{\n    while bytes.len() > 0 {\n        let written = io::write(OUTPUT, bytes)?;\n        bytes = bytes.split_at(written).1;\n    }\n    Ok(())\n}\n",
+ "pasos": [
+  {
+   "linea": 2,
+   "nota": "`Behind historial pendiente`: se ha escrito todo lo leído menos `pendiente`. Al entrar, lo pendiente es todo `bytes`.",
+   "hechos": [
+    "Behind io.old bytes"
+   ],
+   "metas": []
+  },
+  {
+   "linea": 3,
+   "nota": "`always io` se exige después de **cada** llamada al sistema, no solo al final: la salida nunca se adelanta ni pierde el orden.",
+   "hechos": [
+    "Behind io.old bytes"
+   ],
+   "metas": [
+    {
+     "n": "always io",
+     "t": "Copying io.log, tras cada llamada",
+     "e": "",
+     "por": ""
+    }
+   ]
+  },
+  {
+   "linea": 7,
+   "nota": "Se pide escribir `hola` y el sistema solo acepta 3 bytes. No es un error: `write` devuelve 3.",
+   "hechos": [
+    "Behind io.now (lo que queda)",
+    "written ≤ length bytes"
+   ],
+   "metas": [
+    {
+     "n": "always io",
+     "t": "Copying io.log",
+     "e": "ok",
+     "por": "la salida es un prefijo de la entrada"
+    }
+   ],
+   "memoria": [
+    [
+     "bytes",
+     "hola"
+    ],
+    [
+     "written",
+     "3"
+    ],
+    [
+     "salida",
+     "hol"
+    ]
+   ]
+  },
+  {
+   "linea": 8,
+   "nota": "Se descartan los 3 escritos. Lo pendiente es `a`, y el invariante se conserva.",
+   "hechos": [
+    "Behind io.now bytes"
+   ],
+   "metas": [
+    {
+     "n": "se conserva",
+     "t": "Behind io.now bytes",
+     "e": "ok",
+     "por": "std, lemas de IO"
+    }
+   ],
+   "memoria": [
+    [
+     "bytes",
+     "a"
+    ],
+    [
+     "salida",
+     "hol"
+    ]
+   ]
+  },
+  {
+   "linea": 7,
+   "nota": "Segunda vuelta: el sistema acepta el que faltaba.",
+   "hechos": [
+    "Behind io.now (lo que queda)",
+    "written ≤ length bytes"
+   ],
+   "metas": [
+    {
+     "n": "always io",
+     "t": "Copying io.log",
+     "e": "ok",
+     "por": "la salida es un prefijo de la entrada"
+    }
+   ],
+   "memoria": [
+    [
+     "bytes",
+     "a"
+    ],
+    [
+     "written",
+     "1"
+    ],
+    [
+     "salida",
+     "hola"
+    ]
+   ]
+  },
+  {
+   "linea": 10,
+   "nota": "No queda nada pendiente: `Behind io.new []`. Un programa que ignorara el 3 del primer `write` no pasaría la demostración.",
+   "hechos": [
+    "Behind io.now []"
+   ],
+   "metas": [
+    {
+     "n": "ensures io",
+     "t": "Behind io.new []",
+     "e": "ok",
+     "por": "del invariante"
+    }
+   ],
+   "memoria": [
+    [
+     "bytes",
+     "(vacío)"
+    ],
+    [
+     "salida",
+     "hola"
+    ]
+   ]
+  }
+ ],
+ "entrada": "bytes = hola"
+}

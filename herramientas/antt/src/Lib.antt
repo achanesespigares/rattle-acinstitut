@@ -1,0 +1,7 @@
+-- Comprobaciones del libro «Mirar y ver · Rattle». Cada módulo es un capítulo.
+pub mod Contratos
+pub mod Especificaciones
+pub mod Metas
+pub mod Bucles
+pub mod Induccion
+pub mod Proyecto

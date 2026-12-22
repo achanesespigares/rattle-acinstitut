@@ -1,0 +1,272 @@
+{
+ "titulo": "Contar los que pasan de un límite",
+ "etiqueta": "for · invariante",
+ "idea": "El invariante dice algo que es cierto en todas las vueltas: lo contado más lo que falta por contar es el total.",
+ "codigo": "#[total]\nfn count_above(readings: &[u32], limit: u32) -> usize\n    ensures { result ≡ specs.above limit readings.now }\n{\n    let mut count = 0;\n    for &x in readings {\n        if x > limit {\n            count += 1;\n        }\n    }\n    count\n}\n",
+ "pasos": [
+  {
+   "linea": 3,
+   "nota": "Hay que contar cuántas lecturas pasan de `limit`. `above` es la definición matemática de ese recuento.",
+   "hechos": [],
+   "metas": [
+    {
+     "n": "returns",
+     "t": "result ≡ above limit readings",
+     "e": "",
+     "por": ""
+    }
+   ]
+  },
+  {
+   "linea": 5,
+   "nota": "`count` empieza en 0 y queda toda la lista. El invariante vale al entrar: 0 más lo que falta es el total.",
+   "hechos": [],
+   "metas": [
+    {
+     "n": "vale al entrar",
+     "t": "0 + above limit readings ≡ above limit readings",
+     "e": "ok",
+     "por": "grind"
+    },
+    {
+     "n": "returns",
+     "t": "result ≡ above limit readings",
+     "e": "",
+     "por": ""
+    }
+   ],
+   "memoria": [
+    [
+     "count",
+     "0"
+    ],
+    [
+     "queda",
+     "[3, 8, 5, 9]"
+    ],
+    [
+     "comprobación",
+     "0 + 2 = 2"
+    ]
+   ]
+  },
+  {
+   "linea": 7,
+   "nota": "`x = 3` no pasa de 5: `count` se queda en 0. El demostrador no recorre la lista. Supone el invariante al empezar una vuelta cualquiera y demuestra que sigue valiendo al acabarla.",
+   "hechos": [
+    "count + above limit queda ≡ above limit readings",
+    "count + length queda ≤ length readings"
+   ],
+   "metas": [
+    {
+     "n": "se conserva, rama sí",
+     "t": "count + 1 + above limit resto ≡ above limit readings",
+     "e": "ok",
+     "por": "grind"
+    },
+    {
+     "n": "se conserva, rama no",
+     "t": "count + above limit resto ≡ above limit readings",
+     "e": "ok",
+     "por": "grind"
+    },
+    {
+     "n": "returns",
+     "t": "result ≡ above limit readings",
+     "e": "",
+     "por": ""
+    }
+   ],
+   "memoria": [
+    [
+     "x",
+     "3"
+    ],
+    [
+     "count",
+     "0"
+    ],
+    [
+     "queda",
+     "[8, 5, 9]"
+    ],
+    [
+     "comprobación",
+     "0 + 2 = 2"
+    ]
+   ]
+  },
+  {
+   "linea": 8,
+   "nota": "`x = 8` pasa de 5: `count` sube a 1. Lo contado sube en 1 y lo que falta por contar baja en 1: la suma no cambia.",
+   "hechos": [
+    "count + above limit queda ≡ above limit readings",
+    "count + length queda ≤ length readings"
+   ],
+   "metas": [
+    {
+     "n": "count + 1 cabe en un usize",
+     "t": "count + 1 ≤ length readings",
+     "e": "ok",
+     "por": "omega"
+    },
+    {
+     "n": "se conserva, rama sí",
+     "t": "count + 1 + above limit resto ≡ above limit readings",
+     "e": "ok",
+     "por": "grind"
+    },
+    {
+     "n": "se conserva, rama no",
+     "t": "count + above limit resto ≡ above limit readings",
+     "e": "ok",
+     "por": "grind"
+    },
+    {
+     "n": "returns",
+     "t": "result ≡ above limit readings",
+     "e": "",
+     "por": ""
+    }
+   ],
+   "memoria": [
+    [
+     "x",
+     "8"
+    ],
+    [
+     "count",
+     "1"
+    ],
+    [
+     "queda",
+     "[5, 9]"
+    ],
+    [
+     "comprobación",
+     "1 + 1 = 2"
+    ]
+   ]
+  },
+  {
+   "linea": 7,
+   "nota": "`x = 5` no pasa de 5: `count` se queda en 1. Mira la comprobación: la suma sigue dando 2.",
+   "hechos": [
+    "count + above limit queda ≡ above limit readings",
+    "count + length queda ≤ length readings"
+   ],
+   "metas": [
+    {
+     "n": "se conserva, rama sí",
+     "t": "count + 1 + above limit resto ≡ above limit readings",
+     "e": "ok",
+     "por": "grind"
+    },
+    {
+     "n": "se conserva, rama no",
+     "t": "count + above limit resto ≡ above limit readings",
+     "e": "ok",
+     "por": "grind"
+    },
+    {
+     "n": "returns",
+     "t": "result ≡ above limit readings",
+     "e": "",
+     "por": ""
+    }
+   ],
+   "memoria": [
+    [
+     "x",
+     "5"
+    ],
+    [
+     "count",
+     "1"
+    ],
+    [
+     "queda",
+     "[9]"
+    ],
+    [
+     "comprobación",
+     "1 + 1 = 2"
+    ]
+   ]
+  },
+  {
+   "linea": 8,
+   "nota": "`x = 9` pasa de 5: `count` sube a 2. Ya no queda nada.",
+   "hechos": [
+    "count + above limit queda ≡ above limit readings",
+    "count + length queda ≤ length readings"
+   ],
+   "metas": [
+    {
+     "n": "se conserva, rama sí",
+     "t": "count + 1 + above limit resto ≡ above limit readings",
+     "e": "ok",
+     "por": "grind"
+    },
+    {
+     "n": "se conserva, rama no",
+     "t": "count + above limit resto ≡ above limit readings",
+     "e": "ok",
+     "por": "grind"
+    },
+    {
+     "n": "returns",
+     "t": "result ≡ above limit readings",
+     "e": "",
+     "por": ""
+    }
+   ],
+   "memoria": [
+    [
+     "x",
+     "9"
+    ],
+    [
+     "count",
+     "2"
+    ],
+    [
+     "queda",
+     "[]"
+    ],
+    [
+     "comprobación",
+     "2 + 0 = 2"
+    ]
+   ]
+  },
+  {
+   "linea": 11,
+   "nota": "Al salir no queda nada, y `above limit [] = 0`. El invariante se ha convertido en la promesa.",
+   "hechos": [
+    "count + above limit queda ≡ above limit readings",
+    "count + length queda ≤ length readings",
+    "queda ≡ []"
+   ],
+   "metas": [
+    {
+     "n": "returns",
+     "t": "count ≡ above limit readings",
+     "e": "ok",
+     "por": "del invariante"
+    }
+   ],
+   "memoria": [
+    [
+     "count",
+     "2"
+    ],
+    [
+     "result",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "entrada": "readings = [3, 8, 5, 9], limit = 5"
+}

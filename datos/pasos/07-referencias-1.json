@@ -1,0 +1,148 @@
+{
+ "titulo": "Antes y después de un préstamo",
+ "etiqueta": "&mut · .old · .new",
+ "idea": "Quien llama no ve el cuerpo de `add_one`. Solo ve su contrato, y con eso le basta.",
+ "codigo": "#[total]\npub fn add_one(n: &mut u8)\n    requires { n.old < 255 }\n    ensures { n.new ≡ n.old + 1 }\n{\n    *n += 1;\n}\n\n#[total]\npub fn eight() -> u8\n    ensures { result ≡ 8 }\n{\n    let mut a = 6;\n    add_one(&mut a);\n    add_one(&mut a);\n    a\n}\n",
+ "pasos": [
+  {
+   "linea": 11,
+   "nota": "Queremos demostrar que `eight` devuelve 8.",
+   "hechos": [],
+   "metas": [
+    {
+     "n": "returns",
+     "t": "result ≡ 8",
+     "e": "",
+     "por": ""
+    }
+   ]
+  },
+  {
+   "linea": 13,
+   "nota": "`a` empieza en 6.",
+   "hechos": [
+    "a ≡ 6"
+   ],
+   "metas": [
+    {
+     "n": "returns",
+     "t": "result ≡ 8",
+     "e": "",
+     "por": ""
+    }
+   ],
+   "memoria": [
+    [
+     "a",
+     "6"
+    ]
+   ]
+  },
+  {
+   "linea": 14,
+   "nota": "Al llamar hay que demostrar el `requires` con los valores de aquí: `n.old` es 6.",
+   "hechos": [
+    "a ≡ 6"
+   ],
+   "metas": [
+    {
+     "n": "requires de add_one",
+     "t": "6 < 255",
+     "e": "ok",
+     "por": "aritmética"
+    },
+    {
+     "n": "returns",
+     "t": "result ≡ 8",
+     "e": "",
+     "por": ""
+    }
+   ],
+   "memoria": [
+    [
+     "a",
+     "6"
+    ],
+    [
+     "n apunta a",
+     "a"
+    ]
+   ]
+  },
+  {
+   "linea": 14,
+   "nota": "Al volver, el préstamo termina y el `ensures` se convierte en un hecho. `a` toma el valor de `n.new`.",
+   "hechos": [
+    "a ≡ 6 + 1"
+   ],
+   "metas": [
+    {
+     "n": "returns",
+     "t": "result ≡ 8",
+     "e": "",
+     "por": ""
+    }
+   ],
+   "memoria": [
+    [
+     "a",
+     "7"
+    ]
+   ]
+  },
+  {
+   "linea": 15,
+   "nota": "Segunda llamada, mismo contrato, otro valor de partida.",
+   "hechos": [
+    "a ≡ 7 + 1"
+   ],
+   "metas": [
+    {
+     "n": "requires de add_one",
+     "t": "7 < 255",
+     "e": "ok",
+     "por": "aritmética"
+    },
+    {
+     "n": "returns",
+     "t": "result ≡ 8",
+     "e": "",
+     "por": ""
+    }
+   ],
+   "memoria": [
+    [
+     "a",
+     "8"
+    ]
+   ]
+  },
+  {
+   "linea": 16,
+   "nota": "Se devuelve `a`. La promesa sale de los dos `ensures` encadenados.",
+   "hechos": [
+    "a ≡ 7 + 1",
+    "result ≡ a"
+   ],
+   "metas": [
+    {
+     "n": "returns",
+     "t": "7 + 1 ≡ 8",
+     "e": "ok",
+     "por": "aritmética"
+    }
+   ],
+   "memoria": [
+    [
+     "a",
+     "8"
+    ],
+    [
+     "result",
+     "8"
+    ]
+   ]
+  }
+ ],
+ "entrada": "a = 6"
+}

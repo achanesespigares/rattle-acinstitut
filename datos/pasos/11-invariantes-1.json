@@ -1,0 +1,113 @@
+{
+ "titulo": "Un número que siempre es par",
+ "etiqueta": "ghost · Model",
+ "idea": "El campo `ghost` no ocupa memoria. Obliga a quien construye un `Even`, y ayuda a quien lo recibe.",
+ "codigo": "#[derive(Drop)]\npub struct Even {\n    n: u8,\n    ghost even: { n % 2 ≡ 0 },\n}\n\nimpl Even {\n    #[total]\n    pub fn next(&mut self)\n        requires { self.old < 254 }\n        ensures { self.new ≡ self.old + 2 }\n    {\n        self.n += 2;\n    }\n}\n",
+ "pasos": [
+  {
+   "linea": 4,
+   "nota": "El invariante: `n` es par. En memoria solo está `n`.",
+   "hechos": [],
+   "metas": [],
+   "sinmemoria": "",
+   "memoria": [
+    [
+     "self.n",
+     "6"
+    ]
+   ]
+  },
+  {
+   "linea": 9,
+   "nota": "Recibimos un `Even` cualquiera. Que es par no hay que comprobarlo: viene con el tipo.",
+   "hechos": [
+    "n < 256",
+    "n % 2 ≡ 0"
+   ],
+   "metas": [],
+   "memoria": [
+    [
+     "self.n",
+     "6"
+    ]
+   ]
+  },
+  {
+   "linea": 10,
+   "nota": "El contrato habla de `self.old` como de un número, sin nombrar el campo: eso es lo que da el modelo.",
+   "hechos": [
+    "n < 256",
+    "n % 2 ≡ 0",
+    "n < 254"
+   ],
+   "metas": [
+    {
+     "n": "returns",
+     "t": "self.new ≡ self.old + 2",
+     "e": "",
+     "por": ""
+    }
+   ],
+   "lineaFin": 11
+  },
+  {
+   "linea": 13,
+   "nota": "Se cambia el campo. La suma cabe, porque `n` es menor que 254.",
+   "hechos": [
+    "n < 256",
+    "n % 2 ≡ 0",
+    "n < 254"
+   ],
+   "metas": [
+    {
+     "n": "la suma cabe",
+     "t": "n + 2 < 256",
+     "e": "ok",
+     "por": "de n < 254"
+    },
+    {
+     "n": "returns",
+     "t": "self.new ≡ self.old + 2",
+     "e": "",
+     "por": ""
+    }
+   ],
+   "memoria": [
+    [
+     "self.n",
+     "8"
+    ]
+   ]
+  },
+  {
+   "linea": 14,
+   "nota": "Al devolver el préstamo, el valor vuelve a ser un `Even` y el invariante se exige de nuevo: si `n` es par, `n + 2` también.",
+   "hechos": [
+    "n < 256",
+    "n % 2 ≡ 0",
+    "n < 254"
+   ],
+   "metas": [
+    {
+     "n": "invariante even",
+     "t": "(n + 2) % 2 ≡ 0",
+     "e": "ok",
+     "por": "omega"
+    },
+    {
+     "n": "returns",
+     "t": "n + 2 ≡ n + 2",
+     "e": "ok",
+     "por": "refl"
+    }
+   ],
+   "memoria": [
+    [
+     "self.n",
+     "8"
+    ]
+   ]
+  }
+ ],
+ "entrada": "self.n = 6"
+}

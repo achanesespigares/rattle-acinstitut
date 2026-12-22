@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 330" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif">
+<rect width="920" height="330" fill="#fff"/>
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>
+<g stroke="#111" stroke-width="2" fill="none" marker-end="url(#f)"><path d="M190 90H243"/><path d="M403 90H456"/><path d="M596 90H649"/><path d="M526 128V196"/></g>
+<g stroke-width="2">
+<rect x="30" y="52" width="160" height="76" fill="#fff" stroke="#111"/>
+<rect x="245" y="52" width="158" height="76" fill="#e6e6e6" stroke="#6B6B6B"/>
+<rect x="458" y="52" width="138" height="76" fill="#fff" stroke="#111"/>
+<rect x="651" y="52" width="239" height="76" fill="#7A1F36" stroke="#7A1F36"/>
+<rect x="378" y="200" width="296" height="92" fill="#7A1F36" stroke="#7A1F36"/>
+<rect x="30" y="200" width="250" height="92" fill="#F6F0EE" stroke="#7A1F36"/>
+</g>
+<path d="M280 246H375" stroke="#111" stroke-width="2" marker-end="url(#f)"/>
+<g text-anchor="middle" font-size="18" font-weight="700" fill="#111">
+<text x="110" y="86">Tu código</text><text x="324" y="86">Frontal</text><text x="527" y="86">MIR</text>
+<text x="155" y="236">Tus demostraciones</text></g>
+<g text-anchor="middle" font-size="15" fill="#333">
+<text x="110" y="111">.rt, con contratos</text><text x="324" y="111">traduce</text><text x="527" y="111">qué significa</text>
+<text x="155" y="262">y las que genera</text><text x="155" y="281">el compilador</text></g>
+<g text-anchor="middle" fill="#fff"><g font-size="18" font-weight="700"><text x="770" y="86">Ejecutable x86-64</text><text x="526" y="236">AnTT comprueba</text></g>
+<g font-size="15"><text x="770" y="111">con el mismo significado</text><text x="526" y="262">que MIR cumple el contrato,</text><text x="526" y="281">y si no, no hay ejecutable</text></g></g>
+</svg>

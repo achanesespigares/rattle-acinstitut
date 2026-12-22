@@ -1,0 +1,107 @@
+{
+ "titulo": "El doble de un número",
+ "etiqueta": "requires · ensures",
+ "idea": "Un `u8` va de 0 a 255. El contrato pide que `n` sea menor que 128 y promete el doble.",
+ "codigo": "#[total]\npub fn double(n: u8) -> u8\n    requires { n < 128 }\n    ensures { result ≡ 2 * n }\n{\n    n + n\n}\n",
+ "pasos": [
+  {
+   "linea": 2,
+   "nota": "Entramos con `n = 21`. El demostrador no mira el 21: trabaja con un `n` cualquiera, del que solo sabe que es un `u8`.",
+   "hechos": [
+    "n < 256"
+   ],
+   "metas": [],
+   "memoria": [
+    [
+     "n",
+     "21"
+    ]
+   ]
+  },
+  {
+   "linea": 3,
+   "nota": "`requires` es una hipótesis. Quien llame a `double` tendrá que demostrarla; aquí dentro se da por sabida.",
+   "hechos": [
+    "n < 256",
+    "n < 128"
+   ],
+   "metas": []
+  },
+  {
+   "linea": 4,
+   "nota": "`ensures` es la promesa. Queda apuntada como meta hasta que haya un resultado.",
+   "hechos": [
+    "n < 256",
+    "n < 128"
+   ],
+   "metas": [
+    {
+     "n": "la promesa",
+     "t": "result ≡ 2 * n",
+     "e": "",
+     "por": ""
+    }
+   ]
+  },
+  {
+   "linea": 6,
+   "nota": "La suma se ejecuta sin comprobar nada. A cambio, hay que demostrar que cabe en un `u8`: sale de `n < 128`.",
+   "hechos": [
+    "n < 256",
+    "n < 128"
+   ],
+   "metas": [
+    {
+     "n": "la suma cabe",
+     "t": "n + n < 256",
+     "e": "ok",
+     "por": "de n < 128"
+    },
+    {
+     "n": "la promesa",
+     "t": "result ≡ 2 * n",
+     "e": "",
+     "por": ""
+    }
+   ],
+   "memoria": [
+    [
+     "n",
+     "21"
+    ],
+    [
+     "n + n",
+     "42"
+    ]
+   ]
+  },
+  {
+   "linea": 7,
+   "nota": "El resultado es `n + n`, que es `2 * n`. No queda ninguna meta: vale para los 128 valores permitidos, no solo para el 21.",
+   "hechos": [
+    "n < 256",
+    "n < 128",
+    "result ≡ n + n"
+   ],
+   "metas": [
+    {
+     "n": "la promesa",
+     "t": "n + n ≡ 2 * n",
+     "e": "ok",
+     "por": "aritmética"
+    }
+   ],
+   "memoria": [
+    [
+     "n",
+     "21"
+    ],
+    [
+     "result",
+     "42"
+    ]
+   ]
+  }
+ ],
+ "entrada": "n = 21"
+}

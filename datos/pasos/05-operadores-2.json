@@ -1,0 +1,140 @@
+{
+ "titulo": "El punto medio que no desborda",
+ "etiqueta": "resta · división · suma",
+ "idea": "La misma cuenta, ordenada de otra forma. Ahora cada operación tiene de dónde sacar su demostración.",
+ "codigo": "#[total]\npub fn middle(low: u8, high: u8) -> u8\n    requires { low < high }\n    ensures at_least { low ≤ result }\n    ensures below_end { result < high }\n{\n    let half = (high - low) / 2;\n    low + half\n}\n",
+ "pasos": [
+  {
+   "linea": 3,
+   "nota": "La misma condición que antes.",
+   "hechos": [
+    "low < 256",
+    "high < 256",
+    "low < high"
+   ],
+   "metas": []
+  },
+  {
+   "linea": 4,
+   "nota": "Dos promesas, cada una con su nombre: el resultado no baja de `low` y no llega a `high`.",
+   "hechos": [
+    "low < 256",
+    "high < 256",
+    "low < high"
+   ],
+   "metas": [
+    {
+     "n": "at_least",
+     "t": "low ≤ result",
+     "e": "",
+     "por": ""
+    },
+    {
+     "n": "below_end",
+     "t": "result < high",
+     "e": "",
+     "por": ""
+    }
+   ],
+   "lineaFin": 5
+  },
+  {
+   "linea": 7,
+   "nota": "La resta exige no bajar de cero. Sale directamente de `low < high`.",
+   "hechos": [
+    "low < 256",
+    "high < 256",
+    "low < high",
+    "half ≡ (high - low) / 2"
+   ],
+   "metas": [
+    {
+     "n": "la resta no baja de cero",
+     "t": "low ≤ high",
+     "e": "ok",
+     "por": "de low < high"
+    },
+    {
+     "n": "at_least",
+     "t": "low ≤ result",
+     "e": "",
+     "por": ""
+    },
+    {
+     "n": "below_end",
+     "t": "result < high",
+     "e": "",
+     "por": ""
+    }
+   ],
+   "memoria": [
+    [
+     "low",
+     "100"
+    ],
+    [
+     "high",
+     "200"
+    ],
+    [
+     "high - low",
+     "100"
+    ],
+    [
+     "half",
+     "50"
+    ]
+   ]
+  },
+  {
+   "linea": 8,
+   "nota": "`low + half` no pasa de `high`, y `high` es un `u8`. La suma cabe.",
+   "hechos": [
+    "low < 256",
+    "high < 256",
+    "low < high",
+    "half ≡ (high - low) / 2",
+    "result ≡ low + half"
+   ],
+   "metas": [
+    {
+     "n": "la suma cabe",
+     "t": "low + half < 256",
+     "e": "ok",
+     "por": "omega"
+    },
+    {
+     "n": "at_least",
+     "t": "low ≤ low + half",
+     "e": "ok",
+     "por": "omega"
+    },
+    {
+     "n": "below_end",
+     "t": "low + half < high",
+     "e": "ok",
+     "por": "omega"
+    }
+   ],
+   "memoria": [
+    [
+     "low",
+     "100"
+    ],
+    [
+     "high",
+     "200"
+    ],
+    [
+     "half",
+     "50"
+    ],
+    [
+     "result",
+     "150"
+    ]
+   ]
+  }
+ ],
+ "entrada": "low = 100, high = 200"
+}

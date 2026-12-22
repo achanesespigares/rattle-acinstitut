@@ -1,0 +1,64 @@
+# Mirar y ver · Rattle · cómo piensa tu código · AC Institut
+# Jupyter Book 2 (motor MyST). Construir:  npx myst build --html
+version: 1
+project:
+  id: rattle-acinstitut
+  title: Mirar y ver · Rattle
+  subtitle: cómo piensa tu código
+  authors:
+    - name: Antonio Chanes Espigares
+  license: CC-BY-NC-ND-4.0
+  github: https://github.com/achanesespigares/rattle-acinstitut
+  exclude:
+    - herramientas/**
+    - README.md
+    - node_modules/**
+    - vista/**
+  toc:
+    - file: index.md
+    - file: capitulos/00-como-leer.md
+    - title: Parte I · Primeros pasos
+      children:
+        - file: capitulos/01-que-es.md
+        - file: capitulos/02-instalar.md
+        - file: capitulos/03-dialecto.md
+    - title: Parte II · Contratos
+      children:
+        - file: capitulos/04-contratos.md
+        - file: capitulos/05-operadores.md
+        - file: capitulos/06-especificaciones.md
+        - file: capitulos/07-referencias.md
+    - title: Parte III · Demostrar
+      children:
+        - file: capitulos/08-metas.md
+        - file: capitulos/09-bucles.md
+        - file: capitulos/10-induccion.md
+        - file: capitulos/11-invariantes.md
+    - title: Parte IV · Rattle por dentro
+      children:
+        - file: capitulos/12-lineales.md
+        - file: capitulos/13-hilos-es.md
+        - file: capitulos/14-confianza.md
+    - title: Proyecto
+      children:
+        - file: capitulos/15-proyecto.md
+    - title: Para tener al lado
+      children:
+        - file: capitulos/16-chuleta.md
+        - file: capitulos/17-comprobaciones.md
+site:
+  template: book-theme
+  # Vuelta al hub (regla hub ↔ satélites de antonychanes.com), como en el libro de Python.
+  nav:
+    - title: antonychanes.com
+      url: https://antonychanes.com
+  options:
+    # La vuelta al hub se abre en la misma pestaña (sin icono de enlace externo).
+    internal_domains: antonychanes.com
+    # Logo de AC Institut (marca 0.4.0, copia de ac-institut/marca/svg; no se redibuja), como en el libro de Python
+    logo: estilo/acinstitut-linea.svg
+    logo_dark: estilo/acinstitut-linea-blanco.svg
+    logo_text: Rattle
+    favicon: estilo/favicon.ico
+    style: estilo/ac-institut.css
+    folders: true

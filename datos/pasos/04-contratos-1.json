@@ -1,0 +1,154 @@
+{
+ "titulo": "El mayor de dos",
+ "etiqueta": "ensures · if",
+ "idea": "Con una entrada concreta el programa pasa por una sola rama. La demostración tiene que pasar por las dos.",
+ "codigo": "#[total]\npub fn max(x: u8, y: u8) -> u8\n    ensures { result ≡ specs.larger x y }\n{\n    if x < y { y } else { x }\n}\n",
+ "pasos": [
+  {
+   "linea": 2,
+   "nota": "Entran 3 y 7. Para el demostrador, dos `u8` cualesquiera.",
+   "hechos": [
+    "x < 256",
+    "y < 256"
+   ],
+   "metas": [],
+   "memoria": [
+    [
+     "x",
+     "3"
+    ],
+    [
+     "y",
+     "7"
+    ]
+   ]
+  },
+  {
+   "linea": 3,
+   "nota": "La promesa usa `larger`, una función escrita aparte, en `specs/`. Es matemática: no se ejecuta.",
+   "hechos": [
+    "x < 256",
+    "y < 256"
+   ],
+   "metas": [
+    {
+     "n": "returns",
+     "t": "result ≡ larger x y",
+     "e": "",
+     "por": ""
+    }
+   ]
+  },
+  {
+   "linea": 5,
+   "nota": "3 < 7 es cierto, así que el programa toma la primera rama. El demostrador no sabe cuál toca: parte la meta en dos casos.",
+   "hechos": [
+    "x < 256",
+    "y < 256"
+   ],
+   "metas": [
+    {
+     "n": "caso x < y",
+     "t": "y ≡ larger x y",
+     "e": "",
+     "por": ""
+    },
+    {
+     "n": "caso y ≤ x",
+     "t": "x ≡ larger x y",
+     "e": "",
+     "por": ""
+    }
+   ],
+   "memoria": [
+    [
+     "x",
+     "3"
+    ],
+    [
+     "y",
+     "7"
+    ],
+    [
+     "x < y",
+     "true"
+    ]
+   ]
+  },
+  {
+   "linea": 5,
+   "nota": "Si `x < y`, `larger x y` vale `y` por definición. Primer caso cerrado.",
+   "hechos": [
+    "x < 256",
+    "y < 256",
+    "larger x y = cond (ltb x y) y x"
+   ],
+   "metas": [
+    {
+     "n": "caso x < y",
+     "t": "y ≡ larger x y",
+     "e": "ok",
+     "por": "grind_qf"
+    },
+    {
+     "n": "caso y ≤ x",
+     "t": "x ≡ larger x y",
+     "e": "",
+     "por": ""
+    }
+   ],
+   "memoria": [
+    [
+     "x",
+     "3"
+    ],
+    [
+     "y",
+     "7"
+    ],
+    [
+     "result",
+     "7"
+    ]
+   ]
+  },
+  {
+   "linea": 5,
+   "nota": "Esta rama no se ha ejecutado con 3 y 7, pero también hay que demostrarla. Si `y ≤ x`, `larger x y` vale `x`.",
+   "hechos": [
+    "x < 256",
+    "y < 256",
+    "larger x y = cond (ltb x y) y x"
+   ],
+   "metas": [
+    {
+     "n": "caso x < y",
+     "t": "y ≡ larger x y",
+     "e": "ok",
+     "por": "grind_qf"
+    },
+    {
+     "n": "caso y ≤ x",
+     "t": "x ≡ larger x y",
+     "e": "ok",
+     "por": "grind_qf"
+    }
+   ],
+   "memoria": [
+    [
+     "x",
+     "3"
+    ],
+    [
+     "y",
+     "7"
+    ],
+    [
+     "result",
+     "7"
+    ]
+   ]
+  }
+ ],
+ "entrada": "x = 3, y = 7"
+}

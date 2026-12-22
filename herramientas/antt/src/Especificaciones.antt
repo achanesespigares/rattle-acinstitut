@@ -1,0 +1,44 @@
+-- Capítulo 6: escribir especificaciones.
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌
+from native.Bool use ltb
+from std.Bool use cond
+from std.List use List, [], ◌++◌, ◌∷◌
+from std.Path use refl, ◌≡◌
+
+abbrev pub double : ℕ → ℕ
+double n = n + n
+
+abbrev pub above : ℕ → List ℕ → ℕ
+above _ [] = 0
+above limit (x ∷ rest) = cond (ltb limit x) 1 0 + above limit rest
+
+abbrev pub below : ℕ → List ℕ → List ℕ
+below _ [] = []
+below limit (x ∷ rest) = cond (ltb x limit) [ x ] [] ++ below limit rest
+
+abbrev pub total : List ℕ → ℕ
+total [] = 0
+total (x ∷ rest) = x + total rest
+
+abbrev pub largest : List ℕ → ℕ
+largest [] = 0
+largest (x ∷ rest) = cond (ltb x (largest rest)) (largest rest) x
+
+pub doble-de-21 : double 21 ≡ 42
+doble-de-21 = refl
+
+pub dos-por-encima : above 5 [ 3, 8, 5, 9 ] ≡ 2
+dos-por-encima = refl
+
+pub los-de-debajo : below 5 [ 3, 8, 1, 9 ] ≡ [ 3, 1 ]
+los-de-debajo = refl
+
+pub suma-de-tres : total [ 10, 20, 12 ] ≡ 42
+suma-de-tres = refl
+
+pub mayor-de-cuatro : largest [ 3, 8, 5, 9 ] ≡ 9
+mayor-de-cuatro = refl
+
+-- Solucionario 6.5: la resta se para en 0.
+pub la-resta-se-para : (3 - 5) + 5 ≡ 5
+la-resta-se-para = refl

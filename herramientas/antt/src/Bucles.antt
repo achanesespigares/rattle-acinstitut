@@ -1,0 +1,62 @@
+-- Capítulo 9: las obligaciones del bucle de `count_above`, enunciadas a mano.
+from Prim.Native.Nat use max, ℕ, ◌+◌, ◌<◌, ◌≤◌
+from native.List use length
+from std.List use List, [], append_assoc, ◌++◌, ◌∷◌
+from std.Path use ◌≡◌
+from libro.Especificaciones use above, below, largest, total
+
+-- El invariante: lo contado más lo que falta por contar es el total,
+-- y lo contado más lo que queda no pasa de la longitud.
+abbrev pub Invariante : (limit : ℕ) (readings : List ℕ) (count : ℕ) (queda : List ℕ) → Type 0
+Invariante limit readings count queda =
+    (count + above limit queda ≡ above limit readings)
+    × (count + length queda ≤ length readings)
+
+-- 1. Vale al entrar.
+pub al-entrar : (limit : ℕ) (readings : List ℕ) → Invariante limit readings 0 readings
+al-entrar limit readings = (grind, omega)
+
+-- 2. Si vale antes de una vuelta, vale después.
+pub se-conserva-si : (limit : ℕ) (readings : List ℕ) (count x : ℕ) (rest : List ℕ)
+    → Invariante limit readings count (x ∷ rest)
+    → limit < x
+    → Invariante limit readings (count + 1) rest
+se-conserva-si limit readings count x rest inv mayor = (grind, omega)
+
+pub se-conserva-no : (limit : ℕ) (readings : List ℕ) (count x : ℕ) (rest : List ℕ)
+    → Invariante limit readings count (x ∷ rest)
+    → x ≤ limit
+    → Invariante limit readings count rest
+se-conserva-no limit readings count x rest inv menor = (grind, omega)
+
+-- 3. Al salir, no queda nada, y el invariante es el `ensures`.
+pub al-salir : (limit : ℕ) (readings : List ℕ) (count : ℕ)
+    → Invariante limit readings count []
+    → count ≡ above limit readings
+al-salir limit readings count inv = grind
+
+-- Y la suma no desborda: `count + 1` no pasa de la longitud, que cabe en un `usize`.
+pub no-desborda : (limit : ℕ) (readings : List ℕ) (count x : ℕ) (rest : List ℕ) (tope : ℕ)
+    → Invariante limit readings count (x ∷ rest)
+    → length readings < tope
+    → count + 1 < tope
+no-desborda limit readings count x rest tope inv cabe = omega
+
+-- Los otros dos invariantes de la tabla, y el del ejercicio 1.
+pub sumar : (items : List ℕ) (sum x : ℕ) (rest : List ℕ)
+    → sum + total (x ∷ rest) ≡ total items → (sum + x) + total rest ≡ total items
+sumar items sum x rest inv = omega
+
+pub filtrar-si : (limit : ℕ) (items kept : List ℕ) (x : ℕ) (rest : List ℕ)
+    → kept ++ below limit (x ∷ rest) ≡ below limit items
+    → x < limit
+    → (kept ++ [ x ]) ++ below limit rest ≡ below limit items
+filtrar-si limit items kept x rest inv menor = grind append_assoc
+
+pub mayor-entra : (items : List ℕ) → max 0 (largest items) ≡ largest items
+mayor-entra items = omega
+
+pub mayor-se-conserva : (items : List ℕ) (best x : ℕ) (rest : List ℕ)
+    → max best (largest (x ∷ rest)) ≡ largest items
+    → max (max best x) (largest rest) ≡ largest items
+mayor-se-conserva items best x rest inv = grind

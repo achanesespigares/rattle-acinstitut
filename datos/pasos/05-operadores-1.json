@@ -1,0 +1,84 @@
+{
+ "titulo": "El punto medio que desborda",
+ "etiqueta": "u8 · suma",
+ "idea": "Es el fallo clásico de la búsqueda binaria. Con números pequeños no se ve nunca.",
+ "codigo": "#[total]\npub fn middle(low: u8, high: u8) -> u8\n    requires { low < high }\n{\n    (low + high) / 2\n}\n",
+ "pasos": [
+  {
+   "linea": 3,
+   "nota": "La única condición es que `low` sea menor que `high`.",
+   "hechos": [
+    "low < 256",
+    "high < 256",
+    "low < high"
+   ],
+   "metas": []
+  },
+  {
+   "linea": 5,
+   "nota": "100 + 200 = 300, y un `u8` llega a 255. En Rattle la suma no lleva comprobación: por eso exige una demostración, y esta no existe.",
+   "hechos": [
+    "low < 256",
+    "high < 256",
+    "low < high"
+   ],
+   "metas": [
+    {
+     "n": "la suma cabe",
+     "t": "low + high < 256",
+     "e": "mal",
+     "por": "falsa con low = 100, high = 200"
+    }
+   ],
+   "pregunta": "¿Cuánto vale `low + high` con 100 y 200? ¿Cabe en un `u8`?",
+   "memoria": [
+    [
+     "low",
+     "100"
+    ],
+    [
+     "high",
+     "200"
+    ],
+    [
+     "low + high",
+     "300 no cabe"
+    ]
+   ]
+  },
+  {
+   "linea": 5,
+   "nota": "La división no da problemas: el divisor es 2. Pero con una meta abierta no hay ejecutable: el fallo se descubre antes de correr el programa ni una vez.",
+   "hechos": [
+    "low < 256",
+    "high < 256",
+    "low < high"
+   ],
+   "metas": [
+    {
+     "n": "la suma cabe",
+     "t": "low + high < 256",
+     "e": "mal",
+     "por": "sin demostrar"
+    },
+    {
+     "n": "no se divide entre cero",
+     "t": "2 ≢ 0",
+     "e": "ok",
+     "por": "2 es un literal"
+    }
+   ],
+   "memoria": [
+    [
+     "low",
+     "100"
+    ],
+    [
+     "high",
+     "200"
+    ]
+   ]
+  }
+ ],
+ "entrada": "low = 100, high = 200"
+}

@@ -1,0 +1,40 @@
+{
+ "titulo": "La suma de dos listas juntas",
+ "etiqueta": "inducción",
+ "idea": "Sumar dos listas pegadas da lo mismo que sumarlas por separado. AnTT enseña por qué hace falta la inducción.",
+ "lengua": "AnTT",
+ "crudo": true,
+ "codigo": "total-append : (xs ys : List ℕ)\n    → total (xs ++ ys) ≡ total xs + total ys\ntotal-append [] ys = omega\ntotal-append (x ∷ xs) ys = omega (total-append xs ys)\n",
+ "pasos": [
+  {
+   "linea": 3,
+   "nota": "Primer intento: que lo haga la táctica. No puede. Para `omega`, `total xs` es un número desconocido, y propone valores que romperían la igualdad.",
+   "codigo": "total-append : (xs ys : List ℕ)\n    → total (xs ++ ys) ≡ total xs + total ys\ntotal-append xs ys = omega\n",
+   "crudo": "TacticRefused: in `total-append`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `total (xs ++ ys)` = 1, `total xs` = 0, `total ys` = 0. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`"
+  },
+  {
+   "linea": 3,
+   "nota": "Se separan los dos casos de la primera lista. Ahora `total` **puede calcular**: fíjate en las líneas «calculado». La primera meta es 0 + *s* = *s*.",
+   "codigo": "total-append : (xs ys : List ℕ)\n    → total (xs ++ ys) ≡ total xs + total ys\ntotal-append [] ys = ?vacia\ntotal-append (x ∷ xs) ys = ?paso\n",
+   "crudo": "goal ?vacia in `total-append`\n    ys : List ℕ\n  ⊢ total ([] ++ ys) ≡ total [] + total ys\n    (calculado: total ys ≡ 0 + total ys)\n\ngoal ?paso in `total-append`\n    x : ℕ\n    xs : List ℕ\n    ys : List ℕ\n  ⊢ total (x ∷ xs ++ ys) ≡ total (x ∷ xs) + total ys\n    (calculado: x + total (xs ++ ys) ≡ x + total xs + total ys)"
+  },
+  {
+   "linea": 4,
+   "nota": "El caso vacío ya está. En el otro, `omega` sigue sin relacionar `total (xs ++ ys)` con `total xs`: eso es justo lo que se quiere demostrar, para una lista más corta.",
+   "codigo": "total-append : (xs ys : List ℕ)\n    → total (xs ++ ys) ≡ total xs + total ys\ntotal-append [] ys = omega\ntotal-append (x ∷ xs) ys = omega\n",
+   "crudo": "TacticRefused: in `total-append`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `x` = 0, `total (xs ++ ys)` = 1, `total xs` = 0, `total ys` = 0. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`"
+  },
+  {
+   "linea": 5,
+   "nota": "Se llama a la propia demostración con `xs`, que es más corta. `ih` es la **hipótesis de inducción**, y aparece entre lo que se sabe.",
+   "codigo": "total-append : (xs ys : List ℕ)\n    → total (xs ++ ys) ≡ total xs + total ys\ntotal-append [] ys = omega\ntotal-append (x ∷ xs) ys =\n    let ih = total-append xs ys in ?\n",
+   "crudo": "goal ? in `total-append`\n    x : ℕ\n    xs : List ℕ\n    ys : List ℕ\n    ih ≔ total-append xs ys : total (xs ++ ys) ≡ total xs + total ys\n  ⊢ total (x ∷ xs ++ ys) ≡ total (x ∷ xs) + total ys\n    (calculado: x + total (xs ++ ys) ≡ x + total xs + total ys)"
+  },
+  {
+   "linea": 4,
+   "nota": "Con ese hecho en la mano, queda una suma: `omega` la cierra. Dos líneas demuestran el resultado para todas las listas.",
+   "codigo": "total-append : (xs ys : List ℕ)\n    → total (xs ++ ys) ≡ total xs + total ys\ntotal-append [] ys = omega\ntotal-append (x ∷ xs) ys = omega (total-append xs ys)\n",
+   "crudo": "Aceptado: no queda ninguna meta.\n"
+  }
+ ]
+}

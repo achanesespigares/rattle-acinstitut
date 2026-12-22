@@ -1,0 +1,35 @@
+-- Capítulos 5, 8 y 11: metas pequeñas, como las que deja el compilador, demostradas a mano.
+from Prim.Native.Nat use ℕ, ◌%◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌≤◌
+from std.Logic use inl, inr, ◌⊎◌
+from std.Path use ◌≡◌
+from libro.Contratos use larger
+
+-- La meta `returns` de `max`, una por cada rama del `if`.
+pub rama-si : (x y : ℕ) → x < y → y ≡ larger x y
+rama-si x y va = grind
+
+pub rama-no : (x y : ℕ) → y ≤ x → x ≡ larger x y
+rama-no x y va = grind
+
+-- Las dos juntas: el resultado `r` es `y` en una rama y `x` en la otra.
+pub returns : (x y r : ℕ) → ((x < y) × (r ≡ y)) ⊎ ((y ≤ x) × (r ≡ x)) → r ≡ larger x y
+returns x y r rama = elim rama [ inl sube ↦ grind | inr baja ↦ grind ]
+
+-- La suma de dos mitades cabe en un `u8`.
+pub mitades : (a b : ℕ) → a < 256 → b < 256 → a / 2 + b / 2 < 256
+mitades a b pa pb = omega
+
+-- El punto medio sin desbordar.
+pub medio : (low high : ℕ) → low < high → low + (high - low) / 2 < high
+medio low high h = omega
+
+-- El invariante de `Even` se conserva al sumar 2.
+pub sigue-par : (n : ℕ) → n % 2 ≡ 0 → (n + 2) % 2 ≡ 0
+sigue-par n par = omega
+
+-- Solucionario 8 y 11.
+pub cabe-la-diferencia : (a b : ℕ) → a < 256 → a - b < 256
+cabe-la-diferencia a b h = omega
+
+pub suma-de-pares : (a b : ℕ) → a % 2 ≡ 0 → b % 2 ≡ 0 → (a + b) % 2 ≡ 0
+suma-de-pares a b pa pb = omega

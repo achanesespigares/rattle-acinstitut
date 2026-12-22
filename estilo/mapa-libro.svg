@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 610" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif">
+<rect width="960" height="610" fill="#fff"/>
+<!-- dos mundos -->
+<rect x="20" y="20" width="400" height="430" fill="#F4F4F4"/><rect x="540" y="20" width="400" height="430" fill="#F6F0EE"/>
+<text x="44" y="60" font-size="24" font-weight="700" fill="#111">Lo que corre</text>
+<text x="44" y="84" font-size="15" fill="#444">con una entrada concreta</text>
+<text x="916" y="60" font-size="24" font-weight="700" fill="#7A1F36" text-anchor="end">Lo que se demuestra</text>
+<text x="916" y="84" font-size="15" fill="#444" text-anchor="end">para cualquier entrada</text>
+<!-- eje: el contrato -->
+<rect x="400" y="20" width="160" height="430" fill="#111"/>
+<text x="480" y="58" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">Contrato</text>
+<g font-family="'IBM Plex Mono', Menlo, monospace" font-size="17" fill="#fff" text-anchor="middle"><text x="480" y="133">requires</text><text x="480" y="156">ensures</text><text x="480" y="223">.old .new</text><text x="480" y="303">ghost</text><text x="480" y="383">always io</text></g>
+<g stroke="#9A9A9A" stroke-width="1.5"><path d="M44 184H400M560 184H916M44 264H400M560 264H916M44 344H400M560 344H916"/></g>
+<g font-size="18" font-weight="600" fill="#111"><text x="44" y="135">Sumar, dividir, indexar</text><text x="44" y="215">Prestar y cambiar valores</text><text x="44" y="295">Recorrer, y tipos con reglas</text><text x="44" y="375">Hilos, ficheros, punteros</text></g>
+<g font-size="15" fill="#444"><text x="44" y="158">sin comprobaciones al ejecutar · 3, 5</text><text x="44" y="238">un dueño, un escritor · 7, 12</text><text x="44" y="318">bucles y struct · 9, 11</text><text x="44" y="398">el mundo de fuera · 13, 14</text></g>
+<g font-size="18" font-weight="600" fill="#7A1F36" text-anchor="end"><text x="916" y="135">Una meta por operación</text><text x="916" y="215">Especificaciones en AnTT</text><text x="916" y="295">Invariante, medida, inducción</text><text x="916" y="375">El historial y los niveles</text></g>
+<g font-size="15" fill="#444" text-anchor="end"><text x="916" y="158">omega y grind las cierran · 5, 8</text><text x="916" y="238">qué se quiere, no cómo · 6</text><text x="916" y="318">lo que no cambia · 9, 10, 11</text><text x="916" y="398">y en qué hay que confiar · 13, 14</text></g>
+<!-- proyecto -->
+<rect x="20" y="474" width="920" height="112" fill="#7A1F36"/>
+<text x="44" y="520" font-size="24" font-weight="700" fill="#fff">La búsqueda binaria, entera</text>
+<text x="44" y="553" font-size="16" fill="#fff">Los dos mundos a la vez: el programa, sus dos promesas, el invariante, la medida y los lemas</text>
+<text x="916" y="520" font-size="18" font-weight="600" fill="#fff" text-anchor="end">Capítulo 15</text>
+</svg>
