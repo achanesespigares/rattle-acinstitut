@@ -5,6 +5,20 @@ type: software
 authors:
   - family-names: "Chanes Espigares"
     given-names: "Antonio"
+version: 0.1.0
+date-released: 2026-12-25
 license: CC-BY-NC-ND-4.0
+url: "https://rattle.antonychanes.com"
 repository-code: "https://github.com/achanesespigares/rattle-acinstitut"
-keywords: ["Rattle", "AnTT", "verificación formal", "contratos", "Rust", "programación", "educación", "visualización de código", "Jupyter Book"]
+keywords: ["Rattle", "verificación formal", "contratos", "programación", "educación", "visualización de código", "Jupyter Book"]
+preferred-citation:
+  type: book
+  title: "Mirar y ver · Rattle · cómo piensa tu código"
+  authors:
+    - family-names: "Chanes Espigares"
+      given-names: "Antonio"
+  publisher:
+    name: "AC Institut"
+  year: 2026
+  version: 0.1.0
+  url: "https://rattle.antonychanes.com"
