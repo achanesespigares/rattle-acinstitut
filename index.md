@@ -42,6 +42,12 @@ Empieza por [Cómo leer este libro](capitulos/00-como-leer.md).
 Rattle no está pensado para producción: sus autores avisan de que no tiene mantenimiento ni auditoría de seguridad, y de que tiene fallos conocidos. Este libro sirve para aprender las ideas, que son más duraderas que la sintaxis.
 :::
 
+:::{note} Cómo citar este libro
+Chanes Espigares, A. (2026). *Mirar y ver · Rattle · cómo piensa tu código* (versión 0.1.0). AC Institut. [https://doi.org/10.5281/zenodo.25641620](https://zenodo.org/records/25641620)
+
+Esa versión está guardada en Zenodo y no cambia. Para recomendar el libro, usa [https://doi.org/10.5281/zenodo.25641619](https://zenodo.org/records/25641619), que lleva siempre a la última.
+:::
+
 :::{note} Licencia
 Texto, diagramas y diseño: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) © Antonio Chanes Espigares. Además, los programas y las demostraciones de ejemplo escritos para el libro pueden copiarse, modificarse y compartirse libremente para aprender o enseñar. El código citado del repositorio de Rattle es © 2026 Anthropic PBC, con licencia Apache 2.0. Este libro es independiente: no lo ha hecho ni revisado Anthropic.
 :::
