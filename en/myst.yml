@@ -1,0 +1,61 @@
+# English edition · built from en/_obra by en/construye.py
+version: 1
+project:
+  id: rattle-acinstitut-en
+  title: Mirar y ver · Rattle
+  subtitle: how your code thinks
+  authors:
+    - name: Antonio Chanes Espigares
+  license: CC-BY-NC-ND-4.0
+  github: https://github.com/achanesespigares/rattle-acinstitut
+  exclude:
+    - node_modules/**
+    - herramientas/**
+    - datos/**
+  toc:
+    - file: index.md
+    - file: chapters/00-how-to-read.md
+    - title: Part I · First steps
+      children:
+        - file: chapters/01-what-it-is.md
+        - file: chapters/02-installing.md
+        - file: chapters/03-dialect.md
+    - title: Part II · Contracts
+      children:
+        - file: chapters/04-contracts.md
+        - file: chapters/05-operators.md
+        - file: chapters/06-specifications.md
+        - file: chapters/07-references.md
+    - title: Part III · Proving
+      children:
+        - file: chapters/08-goals.md
+        - file: chapters/09-loops.md
+        - file: chapters/10-induction.md
+        - file: chapters/11-invariants.md
+    - title: Part IV · Inside Rattle
+      children:
+        - file: chapters/12-linear.md
+        - file: chapters/13-threads-io.md
+        - file: chapters/14-trust.md
+    - title: Project
+      children:
+        - file: chapters/15-project.md
+    - title: To keep at hand
+      children:
+        - file: chapters/16-cheat-sheet.md
+        - file: chapters/17-checks.md
+site:
+  template: book-theme
+  nav:
+    - title: Español
+      url: https://rattle.antonychanes.com
+    - title: antonychanes.com
+      url: https://antonychanes.com
+  options:
+    internal_domains: antonychanes.com
+    logo: estilo/acinstitut-linea.svg
+    logo_dark: estilo/acinstitut-linea-blanco.svg
+    logo_text: Rattle
+    favicon: estilo/favicon.ico
+    style: estilo/ac-institut.css
+    folders: true

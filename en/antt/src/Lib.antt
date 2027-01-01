@@ -1,0 +1,7 @@
+-- The checks for the book “Mirar y ver · Rattle”. Each module is a chapter.
+pub mod Contracts
+pub mod Specifications
+pub mod Goals
+pub mod Loops
+pub mod Induction
+pub mod Project

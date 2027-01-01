@@ -1,0 +1,43 @@
+-- Chapter 15: binary search, proved as mathematics.
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌≤◌
+from native.List use get_elem?, get_elem?-eq-none, length
+from std.List use List
+from std.Logic use ◌≢◌
+from std.Option use some
+from std.Path use ◌≡◌
+
+-- Sorted: if `i ≤ j`, the element at `i` is no greater than the one at `j`.
+abbrev pub IsSorted : List ℕ → Type 0
+IsSorted xs = (i j a b : ℕ) → i ≤ j → get_elem? xs i ≡ some a → get_elem? xs j ≡ some b → a ≤ b
+
+-- What we know on each pass: the key isn't outside [low, high).
+abbrev pub Outside : (xs : List ℕ) (key low high : ℕ) → Type 0
+Outside xs key low high =
+    ((j : ℕ) → j < low → get_elem? xs j ≢ some key)
+    × ((j : ℕ) → high ≤ j → get_elem? xs j ≢ some key)
+
+pub at_start : (xs : List ℕ) (key : ℕ) → Outside xs key 0 (length xs)
+at_start xs key = (λ j before. absurd omega, λ j after. grind (get_elem?-eq-none, after))
+
+pub drop_left : (xs : List ℕ) (key low high mid m : ℕ)
+    → IsSorted xs → get_elem? xs mid ≡ some m → m < key
+    → Outside xs key low high → Outside xs key (mid + 1) high
+drop_left xs key low high mid m sorted is_m small out =
+    (λ j before found. omega (sorted j mid key m omega found is_m), out.1)
+
+pub drop_right : (xs : List ℕ) (key low high mid m : ℕ)
+    → IsSorted xs → get_elem? xs mid ≡ some m → key < m
+    → Outside xs key low high → Outside xs key low mid
+drop_right xs key low high mid m sorted is_m large out =
+    (out.0, λ j after found. omega (sorted mid j m key after is_m found))
+
+pub not_there : (xs : List ℕ) (key low high : ℕ)
+    → Outside xs key low high → high ≤ low → (j : ℕ) → get_elem? xs j ≢ some key
+not_there xs key low high out empty j = grind (out.0 j, out.1 j)
+
+-- The range gets shorter in both branches: it's the measure of the loop.
+pub shorter_left : (low high : ℕ) → low < high → high - (low + (high - low) / 2 + 1) < high - low
+shorter_left low high h = omega
+
+pub shorter_right : (low high : ℕ) → low < high → low + (high - low) / 2 - low < high - low
+shorter_right low high h = omega

@@ -1,0 +1,23 @@
+-- Chapter 4: the specification of `max` and what can be deduced from it.
+from Prim.Native.Nat use ℕ, ◌≤◌
+from native.Bool use ltb
+from std.Bool use cond
+from std.Logic use ◌⊎◌
+from std.Path use refl, ◌≡◌
+
+abbrev pub larger : ℕ → ℕ → ℕ
+larger x y = cond (ltb x y) y x
+
+pub larger-example : larger 3 7 ≡ 7
+larger-example = refl
+
+pub at-least-both : (x y : ℕ) → (x ≤ larger x y) × (y ≤ larger x y)
+at-least-both x y = grind
+
+pub is-one-of-the-two : (x y : ℕ) → (larger x y ≡ x) ⊎ (larger x y ≡ y)
+is-one-of-the-two x y = grind
+
+-- The two properties together determine the value: there's no other possible maximum.
+pub no-other-maximum
+    : (x y r : ℕ) → x ≤ r → y ≤ r → (r ≡ x) ⊎ (r ≡ y) → r ≡ larger x y
+no-other-maximum x y r px py one = grind
