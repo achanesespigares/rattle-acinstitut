@@ -10,4 +10,4 @@
 >AnTT comprueba<⟹>AnTT checks<
 >con el mismo significado<⟹>with the same meaning<
 >que MIR cumple el contrato,<⟹>that MIR meets the contract.<
->y si no, no hay ejecutable<⟹>If it doesn't, no executable<
+>y si no, no hay ejecutable<⟹>If not, there's no executable<

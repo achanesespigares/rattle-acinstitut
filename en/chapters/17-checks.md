@@ -11,15 +11,15 @@ Everything refers to the repository [anthropics/rattle](https://github.com/anthr
 
 ## What has gone through AnTT
 
-AnTT was built from that revision. With it we checked the seven files of the original edition, in Spanish, with the definitions, the lemmas and the answers from Chapters 4, 5, 6, 8, 9, 10, 11 and 15: **48 declarations accepted and none rejected**. The ones in this edition, in `en/antt/src`, are those same files with the names and the comments changed. A program checks that the names change one by one, which doesn't affect what is proved, but AnTT hasn't been run again on them.
+AnTT was built from that revision. With it, we checked the seven files of the original edition, in Spanish, with the definitions, the lemmas and the answers from Chapters 4, 5, 6, 8, 9, 10, 11 and 15: **48 declarations accepted and none rejected**. The ones in this edition, in `en/antt/src`, are those same files with the names and the comments changed. A program checks that the change of names is one-to-one, so it doesn't affect what is proved. But AnTT hasn't been run again on the English files.
 
-The panels of the viewers in Chapters 8 and 10, labeled “real output”, are what AnTT answers to each version of the proof. The long explanations have been trimmed, and the names have been changed in the same way.
+The panels of the viewers in Chapters 8 and 10, labeled “real output”, are what AnTT answered to each version of the proof in the Spanish edition. The long explanations have been trimmed, and the names have been changed in the same way.
 
-The AnTT blocks about goals that the compiler generates (the ones that mention `needs`, `given` or `known`) can't be checked without the compiler. They're from the official repository, except for the `Invariants.antt` in Chapter 15 and the line with `ruleset` in Chapter 10, which follow its model.
+The AnTT blocks about goals that the compiler generates (the ones that mention `needs`, `given` or `known`) can't be checked without the compiler. They're from the official repository, except for the `Invariants.antt` in Chapter 15 and the line with `ruleset` in Chapter 10, which are modeled on the repository's.
 
 ## What has gone through Rust
 
-The book's own programs have a version in ordinary Rust in `en/rust/programs.rs`, and its results match the ones in the text. `middle` has been tested with every allowed pair of `u8`s. The version that overflows stops in a development build and returns 22 in an optimized build, as Chapter 1 says.
+Most of the book's own programs have a version in ordinary Rust in `en/rust/programs.rs`, and the results match the ones in the text. `middle` has been tested with every allowed pair of `u8`s. The version that overflows stops in a development build and returns 22 in an optimized build, as Chapter 1 says.
 
 The program from the repository quoted in Chapter 3, without its first line, compiles with Rust and prints exactly the output that its authors keep next to it.
 
@@ -36,9 +36,9 @@ The program from the repository quoted in Chapter 3, without its first line, com
 | 12 | `Ticket` |
 | 15 | `search` |
 
-They follow the official guide and examples, but there may be details that the compiler wants written differently. If you have a suitable machine, they make a good first exercise.
+They follow the official guide and examples, but there may be details that the compiler wants written differently. If you have a suitable machine, compiling them is a good first exercise.
 
-In the viewers, the column “What runs” comes from simulating the program. The column “What is proved” applies the rules of the official guide, with names chosen to be read. It isn't the compiler's output.
+In the viewers, the column “What runs” comes from simulating the program. The column “What is proved” applies the rules of the official guide, with names chosen to be easy to read. It isn't the compiler's output.
 
 ## How to repeat it
 
@@ -46,7 +46,7 @@ In the viewers, the column “What runs” comes from simulating the program. Th
 git clone https://github.com/anthropics/rattle
 (cd rattle/antt && cargo build --release -p antt)
 export ANTT=$PWD/rattle/antt
-sh en/check.sh                    # AnTT and Rust
+sh en/check.sh                    # AnTT and Rust, from the folder of the book's repository
 python3 en/construye.py           # the viewers
 python3 en/construye.py --antt    # the panels with the real output
 ```
@@ -56,6 +56,6 @@ python3 en/construye.py --antt    # the panels with the real output
 - [Rattle guide](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md) and [reference](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md)
 - [Threat model](https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md)
 - [Introduction to AnTT](https://github.com/anthropics/rattle/blob/main/antt/docs/primer.md)
-- [Rattle skill](https://github.com/anthropics/rattle/blob/main/skills/rattle/SKILL.md), written for agents and very useful for people
+- [Rattle skill](https://github.com/anthropics/rattle/blob/main/skills/rattle/SKILL.md), written for agents and very useful for people too
 
 The code quoted from the repository is © 2026 Anthropic PBC, under the [Apache 2.0](https://github.com/anthropics/rattle/blob/main/LICENSE) license.

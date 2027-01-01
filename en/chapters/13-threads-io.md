@@ -1,6 +1,6 @@
 ---
 title: Threads, input and output
-subtitle: Contracts about what happens at the same time and what goes outside
+subtitle: Contracts about what happens at the same time and what goes to the outside world
 ---
 
 ```{anywidget} ../widgets/rutas.mjs
@@ -9,7 +9,7 @@ subtitle: Contracts about what happens at the same time and what goes outside
 
 ## Starting point
 
-A function that adds doesn't depend on anybody. A real program does: it reads what the user types, saves to a disk that fills up and splits up the work among several threads, each moving at its own pace.
+A function that adds doesn't depend on anybody. A real program does: it reads what the user types, saves to a disk that can fill up, and divides the work among several threads, each moving at its own pace.
 
 ## The question
 
@@ -20,13 +20,13 @@ Can you promise anything when the result depends on the outside world or on the 
 Yes, if you choose carefully what to talk about:
 
 - For **input and output**, the contract talks about the **history** of system calls.
-- For **threads**, each lock protects some data, and you prove that nobody waits forever.
+- For **threads**, each lock protects some data, and you prove that no thread waits forever.
 
 ## Building it
 
 ### 1 · Copying the input to the output
 
-`cat` is the program that copies whatever it reads. It looks trivial, and it has a trap: `write` may write **only part** of what it's given. Anyone who ignores that loses data, and only once in a while, which is the worst way to fail.
+`cat` is the program that copies whatever it reads. It looks trivial, but there's a trap: `write` may write **only part** of what it's given. Anyone who ignores that loses data, and only once in a while, which is the worst way to fail.
 
 :::{tip} Predict
 If you ask to write 4 bytes and the system accepts 3, what do you have to do with the one that's missing?
@@ -54,13 +54,13 @@ The one that makes the difference is `always io`. A `cat` may never end, because
 
 A `Mutex` is a lock with data inside: to touch the data, you have to be the one holding the lock. In Rattle, you can use an ordinary `Mutex` without proving anything. It guarantees that there are never two writers at once, but not that there's never a **deadlock**: two threads, each waiting for the other's lock.
 
-To rule that out there are locks with a **level**, `Mutex<T, Leveled>`:
+To rule that out, there are locks with a **level**, `Mutex<T, Leveled>`:
 
 :::{important} The rule of the levels
 Each lock has a number. You always take them **from the highest level to the lowest**, and you release all of them.
 :::
 
-If all the threads follow the same rule, nobody can wait in a circle: in a circle of waits, somebody would have to go up. It's a one-line argument, and it's the one the prover checks.
+If all the threads follow the same rule, they can't end up waiting in a circle: in a circle of waits, one of them would have to go up a level. It's a one-line argument, and it's the one the prover checks.
 
 This is the heart of a shared counter:
 
@@ -77,15 +77,15 @@ while done < 50 {
 
 *From the official repository: [`tests/programs/counter`](https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/counter/src/main.rt).*
 
-Two threads count to 50, each of them both on a counter with a lock and on an atomic one. The `main` promises `result ≡ 200`: no count is lost and no thread waits forever.
+Two threads each count to 50 on the same two counters, one with a lock and the other atomic. `main` promises `result ≡ 200`: no count is lost and no thread waits forever.
 
 ### 3 · Total or talkative
 
 :::{warning} You can't have both
-Rattle only proves that there's no deadlock if the `main` is `#[total]`. And a total `main` can't read or write, because the system may make it wait. Its only output is its exit code.
+Rattle only proves that there's no deadlock if `main` is `#[total]`. And a total `main` can't read or write, because the system may make it wait. Its only output is its exit code.
 :::
 
-It's a limit on what can be expressed today, and its authors have it on their list of open questions.
+It's a limit on what Rattle can express today, and its authors have it on their list of open questions.
 
 ::::{div}
 :class: afondo
@@ -118,12 +118,12 @@ For thirteen chapters we've been saying “it's proved”. Proved by whom, about
 
 ## Exercises
 
-1. **A short write.** Write in pseudocode a wrong `write_all`, the one that forgets the part that's missing. Which clause catches it?
+1. **A short write.** In pseudocode, write a `write_all` with a bug: it forgets the part that didn't get written. Which clause catches it?
 2. **Levels.** There are three locks, with levels 5, 3 and 1. Which of these orders for taking them are valid? (a) 5, 1. (b) 3, 5. (c) 5, 3, 1. (d) 1.
 3. **The circle.** Thread 1 holds lock A and is waiting for B. Thread 2 holds B and is waiting for A. Prove that one of them has broken the rule.
 
 ## Answers
 
-1. `write(bytes); return Ok(())`. `ensures io` catches it: when it returns, `Behind io.new []`, “nothing is pending”, would have to hold, and whatever wasn't written is still pending.
+1. `write(bytes); return Ok(())`. `ensures io` catches it: when it returns, `Behind io.new []`, “nothing is pending”, would have to hold, but whatever wasn't written is still pending.
 2. (a), (c) and (d) are valid. (b) goes up from 3 to 5.
-3. If thread 1 follows the rule, A's level is higher than B's. If thread 2 follows it, B's is higher than A's. Both things can't be true at once.
+3. If thread 1 follows the rule, A's level is higher than B's. If thread 2 follows it, B's is higher than A's. They can't both be true.

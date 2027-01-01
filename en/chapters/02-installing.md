@@ -1,6 +1,6 @@
 ---
 title: Installing it and building a crate
-subtitle: What it needs, the folders and the work cycle
+subtitle: What it needs, the folders and the workflow
 ---
 
 ```{anywidget} ../widgets/rutas.mjs
@@ -17,7 +17,7 @@ What kind of machine do you need, what do you install and where does each file g
 
 ## The idea
 
-A Rattle project keeps in separate folders what **runs** (`src/`), what is **promised** (`specs/`) and what **proves** it (`proofs/`). Anyone who wants to use your code reads the first two. AnTT reads the third.
+A Rattle project has separate folders for what **runs** (`src/`), what is **promised** (`specs/`) and what **proves** it (`proofs/`). Anyone who wants to use your code reads the first two. AnTT reads the third.
 
 ## Building it
 
@@ -43,17 +43,17 @@ The result ends up in `build/rattle`. To see that it works:
 echo hello | bazel run //tests/programs/cat
 ```
 
-That command proves a program that copies its input and then runs it. The first time, it also checks the logic and the standard library, which takes about 5 minutes on 12 cores.
+That command proves and then runs a program that copies its input. The first time, it also checks the logic and the standard library, which takes about 5 minutes on 12 cores.
 
 :::{tip} What does work on a laptop
-**AnTT**, the prover, is built separately and doesn't need as much: about 15 minutes and 9 GiB, according to its authors. With it you can write and check specifications and lemmas, which is a good part of the work in Chapters 6, 8 and 10:
+**AnTT**, the proof assistant, is built separately and doesn't need as much: about 15 minutes and 9 GiB, according to its authors. With it you can write and check specifications and lemmas, which is a good part of the work in Chapters 6, 8 and 10:
 
 ```sh
 cd rattle/antt
 cargo build --release -p antt
 ```
 
-That's how the AnTT blocks in this book that don't need the compiler have been checked. Its authors have only tested it thoroughly on x86-64 Linux.
+That's how we checked the AnTT blocks in this book, except for the ones that need the Rattle compiler. AnTT's authors have only tested it thoroughly on x86-64 Linux.
 :::
 
 ### 2 · The folders of a crate
@@ -80,9 +80,9 @@ load("@rattle//bazel:rules.bzl", "rattle_library")
 rattle_library(name = "sift", deps = ["@rattle//library/std"])
 ```
 
-The name of the rule is the name of the crate. Its root is `src/lib.rt` if it's a library and `src/main.rt` if it's a program, which uses `rattle_binary`.
+The name of the rule is the name of the crate. The crate's root is `src/lib.rt` if it's a library and `src/main.rt` if it's a program, which uses `rattle_binary`.
 
-### 3 · The work cycle
+### 3 · The workflow
 
 ```sh
 bazel run //sift:sift.dev                    # checks what has changed
@@ -93,10 +93,10 @@ bazel build //sift                           # checks the whole crate: the verdi
 1. You write the specification, the code and its contract.
 2. With `.dev` you see the open goals, each one with what's known at that point.
 3. You close them one by one.
-4. When `bazel build` finishes with no errors, it's proved. If all goes well, it prints nothing about the proofs.
+4. When `bazel build` finishes with no errors, the crate is proved. If all goes well, the build prints nothing about the proofs.
 
 :::{warning} Without proofs there's no safety net
-`rattle build --unproved` and `proved = False` skip the proofs, and you can use them to try things out quickly. But then **nothing** is guaranteed. In Rattle the operations have no checks, so even safe code can corrupt memory. In Rust that doesn't happen.
+`rattle build --unproved` and `proved = False` skip the proofs, which is handy for trying things out quickly. But then **nothing** is guaranteed. In Rattle the operations have no checks, so even safe code can corrupt memory. In Rust that doesn't happen.
 :::
 
 ::::{div}
@@ -110,7 +110,7 @@ The Rattle compiler is written in Rattle. Who compiles the first one? AnTT, whic
 | 0 | Cargo | AnTT |
 | 1 | AnTT | A slow compiler, without the prover |
 | 2 | Stage 1 | The full compiler |
-| 3 | Stage 2 | A development build, which is quick to make |
+| 3 | Stage 2 | A development build, fast enough to run the optimizer |
 | 4 | Stage 3 | An optimized build |
 | 5 | Stage 4 | Another optimized build, identical **byte for byte** to the previous one |
 

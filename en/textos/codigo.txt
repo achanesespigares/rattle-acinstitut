@@ -54,6 +54,6 @@ cat "$d/salida.txt"⟹cat "$d/output.txt"
 [02] # comprueba lo que ha cambiado⟹# checks what has changed
 [02] # solo lo que empieza por «small»⟹# only what starts with “small”
 [02] # comprueba el crate entero: el veredicto⟹# checks the whole crate: the verdict
-[17] sh herramientas/comprobar.sh        # AnTT y Rust⟹sh en/check.sh                    # AnTT and Rust
+[17] sh herramientas/comprobar.sh        # AnTT y Rust⟹sh en/check.sh                    # AnTT and Rust, from the folder of the book's repository
 [17] python3 herramientas/pasos.py       # los visualizadores⟹python3 en/construye.py           # the viewers
 [17] python3 herramientas/trazar.py      # los paneles con la salida real⟹python3 en/construye.py --antt    # the panels with the real output

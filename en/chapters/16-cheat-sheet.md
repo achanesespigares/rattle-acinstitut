@@ -37,7 +37,7 @@ subtitle: Rattle on one page, to keep at hand
 | `≡` | is equal to | `×` | and |
 | `≢` | is different from | `⊎` | or |
 | `→` | implies; function | `¬` | not |
-| `≤` `<` | less than or equal, less than | `λ x. e` | the function that takes *x* to *e* |
+| `≤` `<` | is less than or equal to, is less than | `λ x. e` | the function that takes *x* to *e* |
 | `[]` | empty list | `x ∷ xs` | *x* followed by *xs* |
 | `++` | join lists | `⊢` | what has to be proved |
 
@@ -47,16 +47,16 @@ In AnTT, spaces separate names: you write `n + 1` and `[ 1, 2 ]`, never `n+1` or
 
 | Operation | You prove |
 |---|---|
-| `+` `-` `*` | that it fits |
-| `/` `%` | that the divisor isn't zero and that it fits |
+| `+` `-` `*` | that the result fits |
+| `/` `%` | that the divisor isn't zero and that the quotient fits |
 | `a[i]` | that `i` is in bounds |
-| `as` | that it fits in the new type |
-| `<<` `>>` | that the shift is less than the number of bits |
-| `f32`, `f64` | that it isn't NaN |
+| `as` | that the number fits in the new type |
+| `<<` `>>` | that the shift isn't negative and is less than the number of bits |
+| `f32`, `f64` | that the result isn't NaN |
 
 ## The tactics
 
-| Tactic | For |
+| Tactic | What it's for |
 |---|---|
 | `refl` | what you can calculate |
 | `omega` | arithmetic on naturals |
@@ -94,6 +94,6 @@ In AnTT, spaces separate names: you write `n + 1` and `[ 1, 2 ]`, never `n+1` or
 |---|---|
 | a `struct` is destroyed automatically | you need `#[derive(Drop)]` |
 | `+` is checked or wraps around | you prove it, or you use `wrapping_add` |
-| a panic undoes what was done | a panic aborts |
+| a panic unwinds the stack | a panic aborts |
 | `unsafe`: “trust me” | `unsafe`: “prove it by hand” |
 | Cargo | Bazel |

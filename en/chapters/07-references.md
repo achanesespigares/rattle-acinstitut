@@ -9,7 +9,7 @@ subtitle: Lending a value and saying what has happened to it
 
 ## Starting point
 
-You lend a book to a classmate. There are two ways to do it: they read it and give it back just as it was, or they underline it and give it back underlined. Either way, it's still yours.
+You lend a book to a classmate. There are two ways to do it: they read it and give it back just as it was, or they underline parts of it and give it back underlined. Either way, it's still yours.
 
 In Rattle, as in Rust, each value has a single **owner**, who can lend it in those two ways.
 
@@ -52,7 +52,7 @@ pub fn push(&mut self, value: T)
     ensures { self.new ≡ self.old ++ [ value ] }
 ```
 
-“The new vector is the old one with `value` at the end.” It's one line, and it says nothing about memory, capacity or copies. All of that exists in the body and is proved, but anyone who uses `push` doesn't need it.
+“The new vector is the old one with `value` at the end.” It's one line, and it says nothing about memory, capacity or copies. All of that exists in the body and is proved, but you don't need it to use `push`.
 
 ### 3 · What you don't say is lost
 
@@ -60,11 +60,11 @@ pub fn push(&mut self, value: T)
 With `ensures { length self.new ≡ length self.old + 1 }`, whoever calls `push` will know that there's one more element. They won't know which one, or that the others are still there. And they won't be able to prove it, even though it's true.
 :::
 
-The contract is **all** that the caller sees. If a proof gets stuck right after a call, the first thing to look at is whether that function's `ensures` says enough.
+The contract is **all** that the caller sees. If a proof gets stuck right after a call, the first thing to check is whether that function's `ensures` says enough.
 
 ### 4 · Lending a part
 
-A function can return a borrow of a piece. This method lends you the element at `index` in a vector so that you can change it:
+A function can return a borrow of part of a value. This method lends you the element at `index` in a vector so that you can change it:
 
 ```rust
 pub fn at_mut(&mut self, index: usize) -> &mut T
@@ -81,7 +81,7 @@ The second promise is about the **future**: the final vector will be the old one
 :class: afondo
 ### 5 · A value that doesn't exist yet
 
-How do you prove something about `result.new` before the caller has written it? The technique is called **prophecy**: you give the final value a name, you reason with that name and, when the borrow ends, you find out what it was. RustHornBelt (2022) brought it to Rust, and Rattle's logic builds on that work.
+How do you prove something about `result.new` before the caller has written it? The technique is called **prophecy**: you give the final value a name, you reason with that name and, when the borrow ends, you find out what it was. RustHorn brought it to Rust, RustHornBelt (2022) proved that it also works when there's unsafe code underneath, and Rattle's logic builds on that work.
 
 The **borrow checker** makes sure that there's only one writer. Thanks to that, if you hold `&mut a`, nobody else is changing `a`, and “the value before” and “the value after” make sense. In a language where several pointers can write to the same place, this contract wouldn't be enough.
 ::::
@@ -93,11 +93,11 @@ The **borrow checker** makes sure that there's only one writer. Thanks to that, 
 
 ## What is still missing
 
-We've seen goals close on their own, with a label that said `omega` or `grind`. What about when they don't close? What does an actual goal look like, and how do you answer it? [Reading a goal](08-goals.md).
+We've seen goals close on their own, with a label that said `omega` or `grind_qf`. What happens when they don't close? What does an actual goal look like, and how do you answer it? [Reading a goal](08-goals.md).
 
 ## Exercises
 
-1. **Which borrow?** Say whether each of these needs `&T`, `&mut T` or the whole value: printing a list, emptying it, adding it up.
+1. **Which borrow?** Say whether each of these needs `&T`, `&mut T` or the value itself: printing a list, emptying it, adding it up.
 2. **The contract for swapping.** Write the `ensures` of `fn swap(a: &mut u8, b: &mut u8)`.
 3. **Emptying.** Write the `ensures` of `fn clear(&mut self)` for a vector.
 4. **A dangerous promise.** `fn sort(items: &mut [u32]) ensures { specs.IsSorted items.new }`. Write a body that meets it and doesn't sort anything.

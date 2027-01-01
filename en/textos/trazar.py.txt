@@ -1,6 +1,8 @@
 # los nombres del programa, los mismos que en en/nombres.txt (construye.py comprueba que es el programa español con esos nombres)
 from libro.Contratos use larger⟹from book.Contracts use larger
 from libro.Especificaciones use total⟹from book.Specifications use total
+# lo que se cambia en antt-project.json por la carpeta de AnTT
+"RUTA_ANTT"⟹"ANTT_PATH"
 # AnTT escribe «(computed: …)»: en español se traduce, aquí se deja como es
 (calculado: \1)⟹(computed: \1)
 "Aceptado: no queda ninguna meta.\n"⟹"Accepted: there are no goals left.\n"
@@ -14,10 +16,10 @@ returns x y r rama = elim rama [\n    inl sube ↦ ?una\n  | inr baja ↦ ?otra 
 returns x y r rama = elim rama [\n    inl sube ↦ grind\n  | inr baja ↦ ?otra ]\n⟹returns x y r branch = elim branch [\n    inl up ↦ grind\n  | inr down ↦ ?other ]\n
 "`grind` cierra el primero: con `x < y`, `larger x y` es `y`, y `r` también."⟹"`grind` closes the first one: with `x < y`, `larger x y` is `y`, and so is `r`."
 returns x y r rama = elim rama [\n    inl sube ↦ grind\n  | inr baja ↦ grind ]\n⟹returns x y r branch = elim branch [\n    inl up ↦ grind\n  | inr down ↦ grind ]\n
-"Y el segundo. AnTT acepta la definición: esto es una demostración."⟹"And then the second one. AnTT accepts the definition: this is a proof."
+"Y el segundo. AnTT acepta la definición: esto es una demostración."⟹"And now `grind` closes the second one. AnTT accepts the definition: this is a proof."
 "10-induccion-1", "La suma de dos listas juntas", "inducción"⟹"10-induction-1", "The total of two lists joined together", "induction"
-"Sumar dos listas pegadas da lo mismo que sumarlas por separado. AnTT enseña por qué hace falta la inducción."⟹"Adding up two lists joined together gives the same as adding them up separately. AnTT shows why you need induction."
-"Primer intento: que lo haga la táctica. No puede. Para `omega`, `total xs` es un número desconocido, y propone valores que romperían la igualdad."⟹"For the first try, we let the tactic do it. It can't. To `omega`, `total xs` is an unknown number, and it comes up with values that would break the equality."
+"Sumar dos listas pegadas da lo mismo que sumarlas por separado. AnTT enseña por qué hace falta la inducción."⟹"Adding up two lists joined together gives the same result as adding them up separately. AnTT shows why you need induction."
+"Primer intento: que lo haga la táctica. No puede. Para `omega`, `total xs` es un número desconocido, y propone valores que romperían la igualdad."⟹"For the first try, we let the tactic do it. It can't. `omega` sees `total xs` as an unknown number, and it comes up with values that would break the equality."
 total-append [] ys = ?vacia\ntotal-append (x ∷ xs) ys = ?paso\n⟹total-append [] ys = ?empty\ntotal-append (x ∷ xs) ys = ?step\n
 "Se separan los dos casos de la primera lista. Ahora `total` **puede calcular**: fíjate en las líneas «calculado». La primera meta es 0 + *s* = *s*."⟹"We separate the two cases of the first list. Now `total` **can calculate**: look at the “computed” lines. The first goal is *s* = 0 + *s*."
 "El caso vacío ya está. En el otro, `omega` sigue sin relacionar `total (xs ++ ys)` con `total xs`: eso es justo lo que se quiere demostrar, para una lista más corta."⟹"The empty case is done. In the other one, `omega` still can't connect `total (xs ++ ys)` with `total xs`: that's exactly what we want to prove, for a shorter list."

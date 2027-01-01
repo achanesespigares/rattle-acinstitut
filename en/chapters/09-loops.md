@@ -21,7 +21,7 @@ With a sentence like the one about the wad. It's called an **invariant**, and yo
 
 1. **It holds on entry.**
 2. **It's preserved**: if it holds at the start of a pass, it holds at the end.
-3. **On exit, it gives what you wanted.**
+3. **On exit, it gives you what you wanted.**
 
 And to know that the loop ends, you need a number that goes down on every pass: the **measure**.
 
@@ -47,7 +47,7 @@ fn count_above(readings: &[u32], limit: u32) -> usize
 *From the official reference, section “A loop”.*
 
 :::{tip} Predict
-With `[3, 8, 5, 9]` and a limit of 5, what do you get, after each pass, if you add the ones counted so far and the ones left to count?
+With `[3, 8, 5, 9]` and a limit of 5, what do you get, after each pass, if you add how many have been counted so far and how many are left to count?
 :::
 
 ```{anywidget} ../widgets/dosmundos.mjs
@@ -69,7 +69,7 @@ count_above = record {
 
 - `loop-x` is the loop over the variable `x`.
 - `now` gives the value of each variable **at that moment**: `now.count`, `now.limit`.
-- `now.x-iterator` is the list of what **remains** to go through.
+- `now.x-iterator` is the list of what **remains** for the loop to go through.
 - `×` joins the two parts. The first one gives the promise. The second one, that `count` never goes past the length, is needed so that `count += 1` doesn't overflow.
 
 ### 3 · The three steps, proved
@@ -90,7 +90,7 @@ pub on-entry : (limit : ℕ) (readings : List ℕ) → Invariant limit readings 
 on-entry limit readings = (grind, omega)
 ```
 
-**It's preserved** when `x` is above the limit:
+**It's preserved** when `x` is above the limit (the other branch is a separate goal, and you prove it the same way):
 
 ```antt
 pub preserved-yes : (limit : ℕ) (readings : List ℕ) (count x : ℕ) (rest : List ℕ)
@@ -125,7 +125,7 @@ Write the final result as a function of the whole list. The invariant is: **what
 | counting | `count + above limit remaining ≡ above limit items` |
 | filtering | `kept ++ below limit remaining ≡ below limit items` |
 
-### 5 · Ending
+### 5 · Proving that it ends
 
 A `for` over a list ends because the list runs out: you don't have to say anything. A `while` needs a measure, a natural number that goes down on every pass:
 
@@ -143,7 +143,7 @@ Inside the loop and after it, all we know about the past is **what the invariant
 
 That's why the invariants that fail are usually true but **too short**. These are the things people most often forget:
 
-- the bounds between indices, such as `now.low ≤ now.high`;
+- the bounds on the indices, such as `now.low ≤ now.high`;
 - that a length hasn't changed;
 - the invariant of a `struct` that the loop modifies.
 
@@ -152,9 +152,9 @@ If you can't get the goal `loop-i-preserved` to close, don't try another tactic 
 
 ## Connections
 
-- The three steps are a **proof by induction** in disguise: entering is the base case, being preserved is the inductive step.
+- The three steps are a **proof by induction** in disguise: entering the loop is the base case, and being preserved is the inductive step.
 - In physics, an invariant is a **conservation law**: energy changes form, but the total doesn't change.
-- In the viewer of the Python book, you understand a loop by watching how the variables change. Here you understand it by looking at what **doesn't** change.
+- In the Python book's viewer, you understand a loop by watching how the variables change. Here you understand it by looking at what **doesn't** change.
 
 ## What is still missing
 
@@ -162,7 +162,7 @@ If you can't get the goal `loop-i-preserved` to close, don't try another tactic 
 
 ## Exercises
 
-1. **Complete the invariant.** A loop calculates the largest number in a list in `best`, which starts at 0. Write the invariant with `largest` (Chapter 6) and `max`.
+1. **Complete the invariant.** A loop finds the largest number in a list and keeps it in `best`, which starts at 0. Write the invariant with `largest` (Chapter 6) and `max`.
 2. **Does it hold or not?** For the counting loop, is `count ≤ length readings` an invariant? Is it enough to prove the promise?
 3. **The measure.** On each pass, a loop `while low < high` does either `low = low + 1` or `high = high - 1`. Give a measure.
 4. **The one that doesn't end.** Why is there no measure for `while n != 1 { if n % 2 == 0 { n = n / 2 } else { n = 3 * n + 1 } }`?
@@ -170,6 +170,6 @@ If you can't get the goal `loop-i-preserved` to close, don't try another tactic 
 ## Answers
 
 1. `max best (largest remaining) ≡ largest items`. On entry, the maximum of 0 and `largest items` is `largest items`. On exit, `largest [] = 0`, which leaves `best`.
-2. Yes, it's an invariant: you never count more than there are. It isn't enough: a program that always returns 0 meets it too.
+2. It's true on every pass, because you never count more than there are. But it isn't preserved on its own: if `count` were already equal to the length, adding one more would break it. You also have to say how many remain, as the second part of our invariant does. And it isn't enough for the promise either: a program that always returns 0 meets it too.
 3. `high - low`. It goes down by 1 in both cases.
-4. Because nobody knows whether it always ends: it's the Collatz conjecture. A number that went down on every pass would prove it. You can write the loop, but not in a `#[total]` function.
+4. If `n` starts at zero, the loop never ends, because half of zero is zero. And for the other numbers, nobody knows whether it always ends: that's the Collatz conjecture. A measure, a number that went down on every pass, would prove it. You can write the loop in the Rust dialect, but not in a `#[total]` function.

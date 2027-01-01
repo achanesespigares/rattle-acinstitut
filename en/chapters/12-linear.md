@@ -22,7 +22,7 @@ In Rattle, a type is **linear** unless you say otherwise: each value has to be c
 | Type | Using it twice | Letting it get lost |
 |---|---|---|
 | linear (the default in Rattle) | no | **no** |
-| with `Drop` (the usual thing in Rust) | no | yes: it's destroyed automatically |
+| with `Drop` (the usual case in Rust) | no | yes: it's destroyed automatically |
 | with `Copy` (numbers, for example) | yes | yes |
 
 ## Building it
@@ -45,7 +45,7 @@ fn main() -> u8 {
 
 The program returns 7.
 
-### 2 · Saying that it can be thrown away
+### 2 · Saying that a value can be thrown away
 
 If you want Rust's behavior, you ask for it:
 
@@ -58,7 +58,7 @@ struct Pause {
 
 *From the official guide, section “Types are linear unless they implement `Drop`”.*
 
-It affects generic code too. A function that throws away a value of type `T` has to ask for `T: Drop`, because `T` could be linear.
+This affects generic code too. A function that throws away a value of type `T` has to ask for `T: Drop`, because `T` could be linear.
 
 :::{tip} The most common mistake when you come from Rust
 You write a `struct`, use it as usual and get a complaint that it's being lost. The solution is almost always `#[derive(Drop)]`. If it really mustn't get lost, the complaint is the feature you were looking for.
@@ -66,7 +66,7 @@ You write a `struct`, use it as usual and get a complaint that it's being lost. 
 
 ### 3 · A panic aborts
 
-In Rust, a panic undoes what was done and destroys values along the way. Not in Rattle: the process **dies on the spot**, with the signal `SIGILL`, and no destructor runs.
+In Rust, a panic unwinds the stack: it goes back up through the calls and destroys their values along the way. Not in Rattle: the process **dies on the spot**, with the signal `SIGILL`, and no destructor runs.
 
 That makes the proofs simpler, because there are no hidden paths. And it has a practical consequence: don't count on a destructor to save your data if something goes wrong.
 
@@ -84,7 +84,7 @@ And linear doesn't mean “leak-free”. A value can stay forever in a static va
 
 - **Generic code is proved once**, for all the types that meet its conditions, and it can be compiled just once, as in Swift. In Rust, a copy is generated for each type.
 - **`str`, `[T]` and `dyn Trait` aren't types** in their own right. `&str`, `&[T]` and `Box<dyn Trait>` are.
-- **There are no** procedural macros, `union`, `static mut` or package manager.
+- **There are no** procedural macros, there's no `union` or `static mut`, and there's no package manager.
 - **`lock()` and `join()`** give their result directly, without `unwrap()`.
 ::::
 

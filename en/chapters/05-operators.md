@@ -9,13 +9,13 @@ subtitle: Adding, dividing, indexing and converting, with no safety net and no f
 
 ## Starting point
 
-On the board, before you divide by *x* you write “if *x* ≠ 0”. Before you take the square root of *y*, “if *y* ≥ 0”. They're conditions that you check once, in your head, and never look at again.
+On the board, before you divide by *x*, you write “if *x* ≠ 0”. Before you take the square root of *y*, you write “if *y* ≥ 0”. These are conditions that you check once, in your head, and never look at again.
 
 In programming languages, that condition is checked **every time** the operation runs, or it isn't checked at all.
 
 ## The question
 
-Which operations have a hidden condition? And can you prove it just once, as on the board?
+Which operations have a hidden condition? And can you prove that condition just once, the way you do on the board?
 
 ## The idea
 
@@ -38,14 +38,14 @@ In Rattle, every operation with a condition creates a **goal**. There's no check
 This is the function from Chapter 1, now in Rattle:
 
 :::{tip} Predict
-Which goal will be left open? With what values is it false?
+Which goal will be left open? For which values is it false?
 :::
 
 ```{anywidget} ../widgets/dosmundos.mjs
 {"archivo":"datos/pasos/05-operators-1.json"}
 ```
 
-The goal is **false**, and that's good news: the problem isn't that you lack the skill to prove it, it's that the program has a bug. This same mistake spent [about nine years](https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/) in the binary search of the Java library. It only showed up with lists of about a billion elements.
+The goal is **false**, and that's good news: the problem isn't that you lack the skill to prove it, it's that the program has a bug. This same bug sat for [about nine years](https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/) in the Java library's binary search. It only showed up with lists of about a billion elements.
 
 ### 2 · The same calculation, in a different order
 
@@ -57,7 +57,7 @@ The goal is **false**, and that's good news: the problem isn't that you lack the
 - The **division** by 2 doesn't need anything: the divisor is a nonzero number written in the code.
 - The **addition** `low + half` needs the sum to fit. Since it doesn't go past `high`, which is already a `u8`, it fits.
 
-You can check the mathematical part of those last two goals separately, in AnTT:
+You can check the mathematical part of that addition, and of the promise `below_end`, separately in AnTT:
 
 ```antt
 pub midpoint : (low high : ℕ) → low < high → low + (high - low) / 2 < high
@@ -82,7 +82,7 @@ pub fn add(a: u8, b: u8) -> u8
 }
 ```
 
-**Check it.** Use an `if`, and then you know it inside that branch.
+**Check it.** Use an `if`: inside that branch, you know that the sum fits.
 
 ```rust
 if b <= 255 - a { a + b } else { 255 }
@@ -139,14 +139,14 @@ In the contracts we've used `≤`, `+` and not much else. To promise that a func
 
 ## Exercises
 
-1. **The condition.** What do you have to prove in `total / n`? And in `items[i + 1]`? (Careful: it's two things.)
+1. **The condition.** What do you have to prove in `total / n`? What about in `items[i + 1]`? (Careful: there you have to prove two things.)
 2. **How much to ask for.** Write the weakest `requires` that lets you calculate `a * 10` with `a: u8`.
 3. **With an `if`.** Write, without `requires`, a function `capped_sum(a: u8, b: u8) -> u8` that returns `a + b` if it fits and 255 if it doesn't.
 4. **The conversion.** `let n: u32 = 300; n as u8`. What does Rust do? What about Rattle?
 
 ## Answers
 
-1. In `total / n`, that `n` isn't zero. In `items[i + 1]`, that `i + 1` fits in a `usize` **and** that `i + 1` is less than the length.
+1. In `total / n`, you have to prove that `n` isn't zero (and, with signed numbers, that the quotient fits). In `items[i + 1]`, you have to prove that `i + 1` fits in a `usize` **and** that `i + 1` is less than the length.
 2. `requires { a < 26 }`: 25 · 10 = 250 fits, and 26 · 10 = 260 doesn't.
 3. ```rattle
    #[total]
@@ -155,4 +155,4 @@ In the contracts we've used `≤`, `+` and not much else. To promise that a func
    }
    ```
    `255 - a` doesn't go below zero because `a` is a `u8`. Writing `if a + b <= 255` wouldn't work: the addition already needs its proof inside the condition itself.
-4. Rust cuts it down to 44, without warning. Rattle asks you to prove that 300 < 256, which is false: it doesn't compile.
+4. Rust truncates it to 44, with no warning. Rattle asks you to prove that 300 < 256, which is false, so the program doesn't compile.

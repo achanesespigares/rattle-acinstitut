@@ -9,7 +9,7 @@ subtitle: What is asked for and what is promised
 
 ## Starting point
 
-In mathematics, a theorem has two parts: hypotheses and conclusion. “If *f* is continuous on [*a*, *b*] and changes sign, then it has a root.” Whoever **uses** it checks the hypotheses and walks away with the conclusion. Whoever **proves** it starts from the hypotheses and reaches the conclusion.
+In mathematics, a theorem has two parts: hypotheses and conclusion. “If *f* is continuous on [*a*, *b*] and changes sign, then it has a root.” Whoever **uses** the theorem checks the hypotheses and walks away with the conclusion. Whoever **proves** it starts from the hypotheses and reaches the conclusion.
 
 ## The question
 
@@ -54,7 +54,7 @@ abbrev pub larger : ℕ → ℕ → ℕ
 larger x y = cond (ltb x y) y x
 ```
 
-The first line says that it takes two natural numbers and gives another one. The second says that if *x* < *y* the value is *y*, and if not, *x*.
+The first line says that `larger` takes two natural numbers and gives back another. The second says that if *x* < *y*, the value is *y*, and if not, it's *x*.
 
 :::{tip} Predict
 With *x* = 3 and *y* = 7, the program goes through one branch of the `if`. How many does the proof have to go through?
@@ -78,7 +78,7 @@ pub fn double(n: u8) -> u8
 }
 ```
 
-Anyone who calls it with a literal doesn't have to do anything: 21 < 128 is proved automatically. Anyone who calls it with a variable will have to know something about it. For example, inside an `if`:
+Anyone who calls it with a literal doesn't have to do anything: 21 < 128 is proved automatically. Anyone who calls it with a variable will have to know something about that variable. For example, inside an `if`:
 
 ```rust
 if age < 128 {
@@ -96,7 +96,7 @@ Nothing checks the `requires` while the program runs. There's no hidden `if`. If
 
 ### 3 · The numbers in a contract are actual numbers
 
-Inside the braces of a clause, a `u8` is a **natural number**, without the limit of 255. That's why `2 * n` never overflows in the contract, even though `n + n` can do so in the program. It's what lets you say what the result should be and compare it with what it is.
+Inside the braces of a clause, a `u8` is a **natural number**, without the limit of 255. That's why `2 * n` never overflows in the contract, even though `n + n` can do so in the program. This lets you say what the result should be and compare that with what you actually get.
 
 | In the program | In the contract |
 |---|---|
@@ -120,7 +120,7 @@ pub fn max(x: u8, y: u8) -> u8
 }
 ```
 
-It's met: 255 isn't less than any `u8`. And it isn't the maximum of anything. The compiler has proved exactly what it was asked to prove.
+The function meets it: 255 isn't less than any `u8`. But it almost never returns the maximum of *x* and *y*. The compiler has proved exactly what it was asked to prove.
 
 A contract that determines the maximum needs three things: that the result isn't less than *x*, that it isn't less than *y* and that it's one of the two. In AnTT you can check that this leaves only one possible result:
 
@@ -138,10 +138,10 @@ It reads: for all *x*, *y* and *r*, if *x* ≤ *r*, *y* ≤ *r* and *r* is one o
 
 | You write | It promises |
 |---|---|
-| nothing | There's no undefined behavior, and it does no input or output on its own. It may panic or never end. |
+| nothing | There's no undefined behavior, and the function does no input or output of its own. It may panic or never end. |
 | `#[never_panics]` | It doesn't panic. |
 | `#[total]` | It doesn't panic, and it ends, as long as no thread is starved. |
-| `#[unconfined]` | The other way around: it **allows** input and output, such as `println!`. |
+| `#[unconfined]` | The opposite: it **allows** input and output, such as `println!`. |
 
 `#![total]`, with an exclamation mark and at the top of the file, applies to the whole crate, and `#[partial]` exempts one function from it.
 
@@ -152,8 +152,8 @@ No attribute rules out running out of stack. It's a known limit, and it comes ba
 
 ## Connections
 
-- In the Lean book, you prove `h : p → q` with `intro` and use it with `apply`. A `requires` with its `ensures` is that same arrow: `requires` goes on the left, `ensures` on the right.
-- The equality `≡` is Lean's `=`, and the program's `==` is its `decide`.
+- In the Lean book, you prove `h : p → q` with `intro` and use it with `apply`. A `requires` with its `ensures` is that same arrow: `requires` goes on the left and `ensures` goes on the right.
+- The equality `≡` is Lean's `=`, and the program's `==` is Lean's `decide`.
 
 ## What is still missing
 
@@ -163,7 +163,7 @@ We've said that `n + n` “can overflow” and that you have to prove that it do
 
 1. **Who proves it?** `fn root(n: u32) -> u32 requires { 0 < n }`. Who proves that `n` is positive?
 2. **Write the contract.** Take a function `min(x: u8, y: u8) -> u8`. Write three `ensures` clauses that determine the result.
-3. **Too easy.** What function, as short as possible, meets `ensures { result ≤ x }` for an `x: u8` and is no use at all?
+3. **Too easy.** What's the shortest function that meets `ensures { result ≤ x }` for an `x: u8` and is completely useless?
 4. **The impossible contract.** What happens with a function that has `requires { 1 ≡ 2 }`? Can you write it? Can you call it?
 
 ::::{div}

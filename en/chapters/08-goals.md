@@ -49,7 +49,7 @@ Here are some names you'll see often:
 
 ### 2 · Answering by hand
 
-You can state the goal for `max` separately, in AnTT, and see what the prover answers to each attempt:
+You can state the goal for `max` separately, in AnTT, and see how the prover answers each attempt:
 
 :::{tip} Predict
 The program has an `if`. How many goals will there be when you separate the cases?
@@ -59,8 +59,8 @@ The program has an `if`. How many goals will there be when you separate the case
 {"archivo":"datos/pasos/08-goals-1.json"}
 ```
 
-- `?` is a **hole**: “I don't know what goes here, tell me what's needed”. With a name after it, `?one`, you can tell several of them apart.
-- Above `⊢` is the data; after it, what has to be proved. It's the same panel as in Lean.
+- `?` is a **hole**: “I don't know what goes here, tell me what's needed”. If you put a name after it, as in `?one`, you can tell several holes apart.
+- Above `⊢` is the data, and after it comes what has to be proved. It's the same panel as in Lean.
 - `elim` separates the cases, and `grind` closes each one.
 
 In a crate, the answer is written like this:
@@ -72,9 +72,9 @@ max = record { returns = λ known. elim known.if-x-y.branch [ inl way ↦ grind_
 
 *From the official repository: [`tests/programs/separate/a/proofs`](https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/separate/a/proofs/Lib.antt).*
 
-It's less scary if you take it in parts:
+It's less scary if you take it one piece at a time:
 
-- `needs.max-needs` is the list of goals for `max`. To prove the function, you fill out that form, with one field per goal.
+- `needs.max-needs` is the list of goals for `max`. Proving the function means filling out that list like a form, with one field per goal.
 - `λ known. …` receives what's known. `known.if-x-y.branch` says which branch the `if` took.
 - `{𝓁}` is a universe level. You copy it as is.
 
@@ -90,7 +90,7 @@ With that line, the goal for `max` doesn't need an answer. You only see the ones
 
 | Tactic | What it's for |
 |---|---|
-| `refl` | both sides are calculated and are equal |
+| `refl` | both sides can be calculated, and they match |
 | `omega` | addition, subtraction and comparisons of natural numbers |
 | `grind_qf` | equalities, arithmetic and cases, without using general lemmas |
 | `grind` | all of that and also the lemmas you give it: `grind (lemma1, lemma2)` |
@@ -108,7 +108,7 @@ All of that holds, and the goal fails, at `low` = 127, `high` = 129.
 It's a **counterexample**: 127 + 129 = 256. Read it before you touch anything, because there are two possibilities:
 
 - **The values are possible.** There's a bug in the program, or a `requires` is missing.
-- **The values are impossible.** The tactic doesn't know a fact that you do know. You have to give it that fact: a `prove!`, a lemma or a better invariant.
+- **The values are impossible.** The tactic doesn't know a fact that you do know. You have to give it that fact, with a `prove!`, a lemma or a better invariant.
 
 :::{important} The order of the questions
 When you're facing an open goal: first, is it true? Then, does it follow from what's written above it? And only then, which tactic?
@@ -120,9 +120,9 @@ When you're facing an open goal: first, is it true? Then, does it follow from wh
 
 There are shortcuts that close goals without proving anything: weakening the `ensures`, strengthening the `requires` until nobody can call the function, or setting `proved = False`. The compiler accepts all of them, because it doesn't know what you wanted to promise.
 
-It's also what you have to watch for if a language model writes the proofs. You don't need to read the proof. You do need to read the changes to the **contract**.
+These shortcuts are also what you have to watch for if a language model writes the proofs. You don't need to read the proof. You do need to read the changes to the **contract**.
 
-Here's a good habit: when a function is proved, break the body on purpose and check that it stops compiling. If it still goes through, the contract doesn't say what you thought it did.
+Here's a good habit: once a function is proved, break its body on purpose and check that it stops compiling. If it still goes through, the contract doesn't say what you thought it did.
 ::::
 
 ## Connections
@@ -132,7 +132,7 @@ Here's a good habit: when a function is proved, break the body on purpose and ch
 
 ## What is still missing
 
-All the programs so far went straight from top to bottom. In a loop, the same line runs a thousand times with different values. What do we know on pass 537? [Loops: invariant and measure](09-loops.md).
+The programs we've proved so far went straight from top to bottom. In a loop, the same line runs a thousand times with different values. What do we know on pass 537? [Loops: invariant and measure](09-loops.md).
 
 ## Exercises
 
@@ -144,7 +144,7 @@ All the programs so far went straight from top to bottom. In a loop, the same li
 
 1. We know that `a` and `b` are in the range of their type and that `b ≤ a`. We have to prove that the subtraction doesn't go below zero, which is exactly `b ≤ a`.
 2. A fact is missing: nobody has written that `a < 100`. It goes in the `requires` or, if it follows from an earlier calculation, in a `prove!` or in the `ensures` of the function that gives you `a`.
-3. (a) `refl`: you calculate it. (b) `omega`: it's arithmetic.
+3. (a) `refl`: both sides can be calculated. (b) `omega`: it's arithmetic.
    ```antt
    pub difference-fits : (a b : ℕ) → a < 256 → a - b < 256
    difference-fits a b h = omega

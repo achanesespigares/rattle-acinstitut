@@ -9,15 +9,15 @@ subtitle: A whole crate, from the statement to the proof
 
 ## Starting point
 
-You're looking up a word in a paper dictionary. You open it in the middle, see whether you've gone too far and repeat with the right half. With a million pages, you'd only need to open it twenty times.
+You're looking up a word in a paper dictionary. You open it in the middle, see whether you've gone too far and repeat with whichever half the word must be in. With a million pages, you'd only need to open it twenty times.
 
-In the eighties, Jon Bentley used to set this problem in his courses for professional programmers. He says in *Programming Pearls* that, with a couple of hours to do it, only one in ten got it right. There are four places to go wrong: the midpoint, the `<` or `<=`, the `mid + 1` and what happens if it isn't there.
+In the eighties, Jon Bentley used to assign this problem in his courses for professional programmers. He says in *Programming Pearls* that, with a couple of hours to do it, only one in ten got it right. There are four places to go wrong: the midpoint, the `<` or `<=`, the `mid + 1` and what happens if the word isn't there.
 
 And the story has a second act. Bentley himself **proved** in the book that his version was correct, and it had the midpoint bug. His proof used integers with no limit, and the ones in a computer do have one. Joshua Bloch, who had carried that same bug into the Java library, [told the story twenty years later](https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/).
 
 ## The question
 
-Can we write it in a way that makes those four mistakes **impossible**?
+Can we write binary search in a way that makes those four mistakes **impossible**?
 
 ## The idea
 
@@ -36,7 +36,7 @@ IsSorted xs = (i j a b : ℕ) → i ≤ j → get_elem? xs i ≡ some a → get_
 
 It reads: if `i` doesn't come after `j`, the element at `i` isn't greater than the one at `j`. `get_elem? xs i` gives `some` of the element, or `none` if the position doesn't exist.
 
-The second is the key sentence of the dictionary: **it isn't outside the range I have left**.
+The second is the key idea from the dictionary: **the word isn't anywhere outside the range I have left**.
 
 ```antt
 abbrev pub Outside : (xs : List ℕ) (key low high : ℕ) → Type 0
@@ -77,7 +77,7 @@ pub fn search(items: &[u32], key: u32) -> Option<usize>
 }
 ```
 
-- The first line says that it only compiles for 64-bit Linux. Without it, every goal would also have to hold for a 32-bit `usize`.
+- The first line says that the crate only compiles for 64-bit Linux. Without it, every goal would also have to hold for a 32-bit `usize`.
 - `hit` and `miss` are the **two halves** of the promise. Exercise 2 in Chapter 14 shows what happens if one is missing.
 
 :::{tip} Predict
@@ -105,7 +105,7 @@ search = record {
 
 ### 4 · The lemmas
 
-Each branch of the loop is a lemma. **At the start**, nothing has been thrown away:
+Each branch of the loop has its own lemma. **At the start**, nothing has been thrown away:
 
 ```antt
 pub at_start : (xs : List ℕ) (key : ℕ) → Outside xs key 0 (length xs)
@@ -124,7 +124,7 @@ drop_left xs key low high mid m sorted is_m small out =
 
 The proof is the one you'd give out loud. Suppose the key is at some position `j` before `mid + 1`. Since the list is sorted, the key isn't greater than `m`. But `m < key`. That's a contradiction.
 
-**If it's greater**, you do the same on the other side, with `drop_right`. And **at the end**, when the range is empty, there's nowhere left:
+**If it's greater**, you do the same on the other side, with `drop_right`. And **at the end**, when the range is empty, there's nowhere left for the key to be:
 
 ```antt
 pub not_there : (xs : List ℕ) (key low high : ℕ)
@@ -132,7 +132,7 @@ pub not_there : (xs : List ℕ) (key low high : ℕ)
 not_there xs key low high out empty j = grind (out.0 j, out.1 j)
 ```
 
-What's left is that the range **gets shorter** in both branches, which is the measure. `omega` closes both cases:
+We still have to prove that the range **gets shorter** in both branches: that's the measure. `omega` closes both cases:
 
 ```antt
 pub shorter_left : (low high : ℕ) → low < high → high - (low + (high - low) / 2 + 1) < high - low
@@ -143,10 +143,10 @@ shorter_left low high h = omega
 
 | Mistake | Which goal doesn't close |
 |---|---|
-| `mid = (low + high) / 2` | The sum doesn't fit with enormous lists. |
-| `while low <= high` | `items[mid]` may be out of bounds, with an empty list for example. |
+| `mid = (low + high) / 2` | With Java's indices, the sum doesn't fit if the list is enormous. Here it always fits: no list is long enough to make it overflow. |
+| `while low <= high` | `items[mid]` may be out of bounds: for example, with an empty list. |
 | `low = mid` instead of `mid + 1` | The measure: with `high = low + 1`, `mid` is `low` and the range doesn't get shorter. |
-| returning `Some(low)` if it isn't there | `hit`: that element isn't the key. |
+| returning `Some(low)` if the key isn't there | `hit`: that element isn't the key. |
 
 :::{important} What has been checked here
 The lemmas in this chapter have gone through AnTT. The program, in its Rust version, finds the seven elements of the example and doesn't find four other values that aren't there. The complete crate **has not been compiled with `rattle`**: it may need some adjustment when the pieces are put together. Chapter 17 has the details.
@@ -156,11 +156,11 @@ The lemmas in this chapter have gone through AnTT. The program, in its Rust vers
 :class: afondo
 ### 6 · Connecting the lemmas to the program
 
-The lemmas go in `proofs/Lib.antt` and are added to the default tactic. You answer whatever it doesn't close by name. For `miss`, for example, the compiler would generate a goal whose name ends in `clause-miss`, and the answer would use `not_there` with the invariant on exit from the loop, `known.loop-low.invariant`.
+The lemmas go in `proofs/Lib.antt` and are added to the default tactic. Whatever the tactic doesn't close, you answer by name. For `miss`, for example, the compiler would generate a goal whose name ends in `clause-miss`, and the answer would use `not_there` with the invariant on exit from the loop, `known.loop-low.invariant`.
 
-The way to work is the one from Chapter 2: run `.dev`, read the first open goal, copy the names it prints and repeat. You **don't guess** the names: you copy them.
+You work the way you did in Chapter 2: run `.dev`, read the first open goal, copy the names it prints and repeat. You **don't guess** the names: you copy them.
 
-### 7 · The one in the library
+### 7 · The library's version
 
 Rattle's library comes with its own `binary_search`, for any type with an order. Its contract separates two promises: that the index is in bounds, always, and that it finds what it should, **if** the list is sorted.
 
@@ -184,19 +184,19 @@ It's a different design decision from ours: it has no `requires`, so you can cal
 
 ## Connections
 
-- The midpoint is the one from **Chapter 5**; the two promises are the ones from **4**; the invariant and the measure, the ones from **9**; and the habit of breaking it on purpose is the one from **14**.
+- The midpoint comes from **Chapter 5**, the two promises from **Chapter 4**, the invariant and the measure from **Chapter 9** and the habit of breaking the program on purpose from **Chapter 14**.
 - In calculus, the **bisection method** is this same program with real numbers: the invariant is that the sign changes within the range, and the intermediate value theorem plays the part of the sorted list.
 
 ## What is still missing
 
-Binary search throws away half of the list at each step, so it makes few passes. But nowhere in the contract does it say that it's **fast**. Going through the whole list would meet it just as well. Today, Rattle can't promise how long a program takes. Its authors don't include it in what Rattle guarantees, and it's a good question to go on with.
+Binary search throws away half of the list at each step, so it makes few passes. But nowhere in the contract does it say that it's **fast**. A program that goes through the whole list would meet the contract just as well. Today, Rattle can't promise how long a program takes. Its authors don't include that in what Rattle guarantees, and it's a good question to think about next.
 
 ## Exercises
 
 1. **By hand.** Make the table of `low`, `high` and `mid` when you search for 3 in `[2, 5, 8, 12, 16, 23, 38]`.
-2. **Unsorted.** Remove the `requires`. Which lemma can you no longer use? Give a list of three elements on which the program fails.
+2. **Unsorted.** Remove the `requires`. Which lemmas can you no longer use? Give a list of three elements on which the program fails.
 3. **The first occurrence.** With repeated elements, `search` can return any of them. Write the `ensures` of a version that returns the first one.
-4. **Counting passes.** What's the largest number of passes it can make with 7 elements? And with a million?
+4. **Counting passes.** What's the largest number of passes it can make with 7 elements? What about with a million?
 
 ::::{div}
 :class: afondo
@@ -211,8 +211,8 @@ Binary search throws away half of the list at each step, so it makes few passes.
    | 2 | 0 | 3 | 1 | 5 | the left side |
    | 3 | 0 | 1 | 0 | 2 | the right side |
    | end | 1 | 1 | | | empty range: `None` |
-2. `drop_left` and `drop_right`, which use the fact that it's sorted. Take `[5, 1, 2]` and key 5: the middle element is 1, which is less than 5, so you throw away the left side, which is where it was.
-3. You add that there isn't one before it:
+2. `drop_left` and `drop_right`, which use the fact that it's sorted. Take `[5, 1, 2]` and key 5: the middle element is 1, which is less than 5, so you throw away the left side, which is where the key was.
+3. You add a promise that the key doesn't appear any earlier:
    ```rust
    ensures first { (i : ℕ) → result ≡ Some i → (j : ℕ) → j < i → item_at items.now j ≢ Some key }
    ```

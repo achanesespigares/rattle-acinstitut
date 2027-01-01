@@ -27,6 +27,9 @@ APARTE = {
     ("08", "grind (lema1, lema2)", "grind (lemma1, lemma2)"),
     ("17", "herramientas/antt/src", "en/antt/src"), ("17", "herramientas/rust/programas.rs", "en/rust/programs.rs"),
     ("17", "computed", None),                       # en inglés no hay que decir cómo se traduce
+    # una frase aclarada o corregida, que nombra algo de más o cambia de ejemplo (en/diferencias.txt)
+    ("04", None, "larger"), ("05", None, "below_end"), ("06", "above limit xs", "largest xs"), ("06", None, "cond"), ("07", "grind", "grind_qf"),
+    ("09", None, "count"), ("09", None, "n"), ("11", None, "Even"),
 }
 mal = []
 
@@ -81,8 +84,10 @@ for p in sorted((EN / "chapters").glob("*.md")):
     for c, x, y in APARTE:
         if c == cap and y is None:
             del ca[x]
+        elif c == cap and x is None:
+            cb[y] -= 1
         elif c == cap:
-            k = min(ca[x], cb[y])
+            k = min(ca[x], cb[y], 1) if cap != "16" else min(ca[x], cb[y])
             ca[x] -= k
             cb[y] -= k
     if +ca != +cb:

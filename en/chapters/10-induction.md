@@ -9,15 +9,15 @@ subtitle: The lemma the machine doesn't find on its own
 
 ## Starting point
 
-If you add 3 + 8 + 5 + 9 all at once, you get 25. If you add 3 + 8 on one side, 5 + 9 on the other and then put the results together, you also get 25. The same thing happens with any list, wherever you cut it. Everybody knows that, but “everybody knows that” isn't a proof.
+If you add 3 + 8 + 5 + 9 all at once, you get 25. If you add 3 + 8, then 5 + 9, and then add the two results together, you also get 25. The same thing happens with any list, wherever you cut it. Everybody knows that, but “everybody knows that” isn't a proof.
 
 ## The question
 
-How do you prove something for **all** lists, if there are infinitely many and each one has a different length?
+How do you prove something for **all** lists, if there are infinitely many and they can be as long as you like?
 
 ## The idea
 
-Every list is either `[]` or `x ∷ xs`, where `xs` is shorter. If you prove it for `[]`, and you prove it for `x ∷ xs` **assuming it already** for `xs`, then it's proved for all of them. That's induction.
+Every list is either `[]` or `x ∷ xs`, where `xs` is shorter. If you prove something for `[]`, and you prove it for `x ∷ xs` **assuming that it already holds** for `xs`, then it's proved for all lists. That's induction.
 
 :::{important} In AnTT, induction is recursion
 You write a proof by induction as a recursive function: one case for `[]`, another for `x ∷ xs`, and in the second one it calls itself with `xs`. That call **is** the induction hypothesis.
@@ -79,7 +79,7 @@ above-length limit (x ∷ xs) = grind (above-length limit xs)
 
 ### 4 · Using the lemma in a program
 
-You add a lemma that you've proved in `proofs/Lib.antt` to the default tactic, and from then on the tactic uses it:
+Once you've proved a lemma in `proofs/Lib.antt`, you add it to the default tactic, and from then on the tactic uses it:
 
 ```antt
 pub ruleset default_tactic = (auto, append-nil, append_assoc, below-append)
@@ -87,7 +87,7 @@ pub ruleset default_tactic = (auto, append-nil, append_assoc, below-append)
 
 The lemma has to be `pub` and has to come before that line.
 
-### 5 · How to look for it
+### 5 · How to look for a lemma
 
 When a goal is true and won't close, what's missing is almost always a lemma about your definitions. Three questions help you find it:
 
@@ -99,7 +99,7 @@ The lemma says how that function gets along with that operation: “`total` of a
 
 ::::{div}
 :class: afondo
-### 6 · Why it can't call itself with the same thing
+### 6 · Why a proof can't call itself with the same arguments
 
 `total-append xs ys = total-append xs ys` would be a “proof” of anything at all. AnTT rejects it: the call has to be on a **part** of the argument, such as `xs` inside `x ∷ xs`. That makes sure that the recursion reaches `[]`.
 
@@ -107,7 +107,7 @@ It's the same condition as the measure of a loop, and for the same reason: an ar
 
 ### 7 · Loop and recursion, the same idea
 
-The invariant in Chapter 9 and the induction in this one look alike because they're the same thing seen from two sides. The loop goes through the list from left to right and accumulates. The recursive definition takes it apart from the front. The invariant is the bridge: “what you've accumulated, plus the definition applied to the rest”.
+The invariant in Chapter 9 and the induction in this one look alike because they're the same thing seen from two sides. The loop goes through the list from left to right and accumulates a result. The recursive definition takes it apart from the front. The invariant is the bridge: “what you've accumulated, plus the definition applied to the rest”.
 ::::
 
 ## Connections
