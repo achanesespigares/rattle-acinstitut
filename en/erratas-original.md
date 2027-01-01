@@ -51,3 +51,7 @@ En inglés están ya corregidas (ver `en/diferencias.txt`), salvo las que dicen 
 - `herramientas/trazar.py`, paso 2 de `10-induccion-1`: «0 + *s* = *s*» está al revés de lo que se ve en el panel, y ahí no hay ninguna *s*: pone `total ys`.
 - `herramientas/antt/src/Induccion.antt`: el comentario de encima de `total-cero` habla de otro lema.
 - `widgets/rutas.mjs`: con un solo apartado «A fondo» dice «los 1 apartados «A fondo» llevan». Pasa en los capítulos con uno. Se copia de `sql-acinstitut/widgets/rutas.mjs`.
+
+## La web
+
+- La cabecera de la web en español ensancha la página de 320 a 350 px, de 525 a 575 y de 640 a 870 (la inglesa cabe siempre). Mirado el 1·I·2027 con Chromium en la web construida aquí. El arreglo ya probado en otros libros está al final de `en/estilo-en.css`.
