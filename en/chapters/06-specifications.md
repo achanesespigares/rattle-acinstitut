@@ -144,7 +144,7 @@ We wrote `readings.now`, not `readings`. Why does a reference need a last name? 
    pub the-ones-below : below 5 [ 3, 8, 1, 9 ] ≡ [ 3, 1 ]
    the-ones-below = refl
    ```
-4. It's a decision: with naturals, 0 doesn't get in the way much, but you can't tell “empty” from “the largest is 0”. The clearest option is for the function to return an `Option` or for the contract to ask for a list that isn't empty.
+4. It's a design decision: with naturals, 0 doesn't get in the way much, but you can't tell “empty” from “the largest is 0”. The clearest option is for the function to return an `Option` or for the contract to ask for a list that isn't empty.
 
 ::::{div}
 :class: afondo

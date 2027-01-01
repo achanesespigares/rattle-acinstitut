@@ -35,7 +35,7 @@ subtitle: Rattle on one page, to keep at hand
 | Symbol | Read it as | Symbol | Read it as |
 |---|---|---|---|
 | `≡` | is equal to | `×` | and |
-| `≢` | is different from | `⊎` | or |
+| `≢` | is not equal to | `⊎` | or |
 | `→` | implies; function | `¬` | not |
 | `≤` `<` | is less than or equal to, is less than | `λ x. e` | the function that takes *x* to *e* |
 | `[]` | empty list | `x ∷ xs` | *x* followed by *xs* |

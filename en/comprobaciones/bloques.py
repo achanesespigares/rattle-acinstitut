@@ -30,6 +30,7 @@ APARTE = {
     # una frase aclarada o corregida, que nombra algo de más o cambia de ejemplo (en/diferencias.txt)
     ("04", None, "larger"), ("05", None, "below_end"), ("06", "above limit xs", "largest xs"), ("06", None, "cond"), ("07", "grind", "grind_qf"),
     ("09", None, "count"), ("09", None, "n"), ("11", None, "Even"),
+    ("01", "low < high", "high"), ("03", None, "tests/first_programs"), ("15", None, "drop_left"),
 }
 mal = []
 

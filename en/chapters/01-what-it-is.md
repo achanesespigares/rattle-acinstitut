@@ -89,12 +89,12 @@ All of this sounds good on paper. What do you need to get it running on a comput
 
 ## Exercises
 
-1. **Cases that mislead.** With `u8`, and taking `low = 100`, what is the smallest pair `low < high` for which `(low + high) / 2` gives a wrong result?
+1. **Cases that mislead.** With `u8` and `low = 100`, what is the smallest `high` for which `(low + high) / 2` gives a wrong result?
 2. **How many tests.** How many different calls can you make to a function with two `u8` parameters? What about one with two `u64`s? What does that say about testing every case?
 3. **The right rung.** Say which rung of the ladder each phrase needs: “it doesn't hang”, “it sorts the list”, “it doesn't corrupt memory”.
 
 ## Answers
 
 1. `high = 156`: 100 + 156 = 256, the first number that doesn't fit. With 155, the sum is 255, which still fits.
-2. With two `u8`s, 256 · 256 = 65,536: you can test them all. With two `u64`s, 2¹²⁸, about 3.4 · 10³⁸: at a billion per second, it would take about 10²² years.
+2. With two `u8`s, 256 · 256 = 65,536: you can test them all. With two `u64`s, there are 2¹²⁸, about 3.4 · 10³⁸: at a billion per second, it would take about 10²² years.
 3. “It doesn't hang” means that it ends: `#[total]`. “It sorts the list” is correctness: `ensures`. “It doesn't corrupt memory” is the minimum, which you get without asking.

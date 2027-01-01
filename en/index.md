@@ -3,9 +3,9 @@ title: Mirar y ver · Rattle
 subtitle: how your code thinks
 ---
 
-A guide to learning Rattle by watching, at the same time, the two worlds that every program lives in: what **runs**, with one specific input, and what **is proved**, for every input. *Mirar y ver* is Spanish for “to look and to see”, and this book follows the method of that collection. Each idea starts from a familiar situation, is built with code and is checked by visualizing every step.
+A guide to learning Rattle by watching, at the same time, the two worlds that every program lives in: what **runs**, with one specific input, and what **is proved**, for every input. *Mirar y ver* is Spanish for “to look and to see”, and it's the name of the collection whose method this book follows. Each idea starts from a familiar situation, is built with code and is checked by visualizing every step.
 
-**Rattle** is a Rust-like language that Anthropic released on December 17, 2026, as a research preview. Every function carries a contract, and the compiler doesn't hand over the executable until there's a proof that the contract is met. This book is the natural sibling of the Lean 4 book: there you prove theorems; here you prove programs that you then run.
+**Rattle** is a Rust-like language that Anthropic released on December 17, 2026, as a research preview. Every function carries a contract, and the compiler doesn't hand over the executable until there's a proof that the contract is met. This book is the natural companion to the Lean 4 book: there you prove theorems; here you prove programs that you then run.
 
 ```{figure} estilo/mapa-libro.svg
 :alt: Map of the book. On the left, what runs; on the right, what is proved; in the middle, the contract, which joins them. Below, the binary search project, which uses everything.

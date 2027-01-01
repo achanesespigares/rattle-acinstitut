@@ -19,10 +19,11 @@ index.md | texto | Se explica una vez qué quiere decir «Mirar y ver», y que l
 11-invariants.md | texto | Corregido un error del original: derive(Drop) solo había salido una vez. Y se avisa de que el visualizador enseña el invariante desde el principio, para simplificar.
 12-linear.md | texto | Corregido un error del original: un pánico no deshace lo hecho; sale de las llamadas y destruye sus valores (también en 16-cheat-sheet.md).
 13-threads-io.md | texto | El texto del visualizador es «hey!», no «hola»: también son 4 bytes, y el sistema acepta 3.
-14-trust.md | texto | Corregido un error del original: quien recomienda evitar unsafe con índices o Slot es la guía para agentes, no la guía.
+14-trust.md | texto | Corregidos errores del original: el libro de Lean no termina con el núcleo (es el capítulo 24 de 27); y quien recomienda evitar unsafe con índices o Slot es la guía para agentes, no la guía.
+15-project.md | texto | Se aclara que también hay un lema para la entrada y otro para la salida, y que de los dos casos de la medida se enseña uno.
 15-project.md | texto | Corregido un error del original: con usize de 64 bits, low + high cabe siempre. El fallo es de los índices de Java, de 32 bits.
 16-cheat-sheet.md | texto | El desplazamiento tampoco puede ser negativo, como dice el capítulo 5.
 17-checks.md | texto | Adaptado: las definiciones inglesas están en en/antt/src y no se han vuelto a pasar por AnTT. Sobra la frase de que «calculado» traduce computed.
 17-checks.md | texto | Corregidos errores del original: el capítulo 3 cita un programa, no dos; y cuatro programas propios no están en programas.rs. Se dice desde qué carpeta se repiten las órdenes.
-10-induction-1 | texto | En el panel se ve s = 0 + s, no 0 + s = s.
+10-induction-1 | texto | Corregido un error del original: en el panel se ve total ys ≡ 0 + total ys, no 0 + s = s.
 Induction.antt | texto | El comentario de total-zero hablaba de otro lema.

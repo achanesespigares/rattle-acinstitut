@@ -92,7 +92,7 @@ The lemma has to be `pub` and has to come before that line.
 When a goal is true and won't close, what's missing is almost always a lemma about your definitions. Three questions help you find it:
 
 1. Which function from `specs/` appears in the goal?
-2. Which list is it defined on by recursion?
+2. Which list does its recursion go through?
 3. What does the program do with that list: add to the end, split it, change an element?
 
 The lemma says how that function gets along with that operation: “`total` of a list that you add to…”, “`above` of a list that you split…”.

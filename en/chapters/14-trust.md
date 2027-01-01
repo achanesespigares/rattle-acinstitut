@@ -103,7 +103,7 @@ The C functions that your program calls come in through this door: their contrac
 
 ## Connections
 
-- The Lean book ends with the kernel and the axioms. Here there are two more layers: the translation of the program and the model of the machine.
+- In the Lean book, what you have to trust comes down to the kernel and the axioms. Here there are two more layers: the translation of the program and the model of the machine.
 - In science, it's the difference between a **model** and reality: the deduction can be flawless while the model is only an approximation. The next chapter tells a famous story, about a binary search that was proved correct and still had a bug.
 
 ## What is still missing

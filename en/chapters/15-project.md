@@ -105,7 +105,7 @@ search = record {
 
 ### 4 · The lemmas
 
-Each branch of the loop has its own lemma. **At the start**, nothing has been thrown away:
+Each branch of the loop has its own lemma, and so do the entry and the exit. **At the start**, nothing has been thrown away:
 
 ```antt
 pub at_start : (xs : List ℕ) (key : ℕ) → Outside xs key 0 (length xs)
@@ -124,7 +124,7 @@ drop_left xs key low high mid m sorted is_m small out =
 
 The proof is the one you'd give out loud. Suppose the key is at some position `j` before `mid + 1`. Since the list is sorted, the key isn't greater than `m`. But `m < key`. That's a contradiction.
 
-**If it's greater**, you do the same on the other side, with `drop_right`. And **at the end**, when the range is empty, there's nowhere left for the key to be:
+**If the middle element is greater**, you do the same on the other side, with `drop_right`. And **at the end**, when the range is empty, there's nowhere left for the key to be:
 
 ```antt
 pub not_there : (xs : List ℕ) (key low high : ℕ)
@@ -132,7 +132,7 @@ pub not_there : (xs : List ℕ) (key low high : ℕ)
 not_there xs key low high out empty j = grind (out.0 j, out.1 j)
 ```
 
-We still have to prove that the range **gets shorter** in both branches: that's the measure. `omega` closes both cases:
+We still have to prove that the range **gets shorter** in both branches: that's the measure. `omega` closes both cases. This is the one that goes with `drop_left`:
 
 ```antt
 pub shorter_left : (low high : ℕ) → low < high → high - (low + (high - low) / 2 + 1) < high - low
@@ -211,12 +211,12 @@ Binary search throws away half of the list at each step, so it makes few passes.
    | 2 | 0 | 3 | 1 | 5 | the left side |
    | 3 | 0 | 1 | 0 | 2 | the right side |
    | end | 1 | 1 | | | empty range: `None` |
-2. `drop_left` and `drop_right`, which use the fact that it's sorted. Take `[5, 1, 2]` and key 5: the middle element is 1, which is less than 5, so you throw away the left side, which is where the key was.
+2. `drop_left` and `drop_right`, which need the list to be sorted. Take `[5, 1, 2]` and key 5: the middle element is 1, which is less than 5, so you throw away the left side, which is where the key was.
 3. You add a promise that the key doesn't appear any earlier:
    ```rust
    ensures first { (i : ℕ) → result ≡ Some i → (j : ℕ) → j < i → item_at items.now j ≢ Some key }
    ```
-4. With 7, three: in the worst case the range goes from 7 to 3, then to 1 and then to 0. With a million, twenty, because 2²⁰ is 1,048,576.
+4. With 7, it makes three: in the worst case the range goes from 7 to 3, then to 1 and then to 0. With a million, it makes twenty, because 2²⁰ is 1,048,576.
 
 ::::{div}
 :class: afondo
@@ -227,5 +227,5 @@ Binary search throws away half of the list at each step, so it makes few passes.
    drop_right xs key low high mid m sorted is_m large out =
        (out.0, λ j after found. omega (sorted mid j m key after is_m found))
    ```
-   If the key were at `j`, from `mid` on, it couldn't be less than `m`, because the list is sorted. But `key < m`.
+   If the key were at some position `j` from `mid` on, it couldn't be less than `m`, because the list is sorted. But `key < m`.
 ::::

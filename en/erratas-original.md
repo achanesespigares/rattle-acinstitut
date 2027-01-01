@@ -1,6 +1,6 @@
 # Erratas del original en español
 
-Lo que han visto los cuatro revisores de la edición en inglés (1·I·2027) al comprobar cada afirmación. El español no se ha tocado: lo decide Tony.
+Lo que han visto los cuatro revisores y el último lector de la edición en inglés (1·I·2027) al comprobar cada afirmación. El español no se ha tocado: lo decide Tony.
 En inglés están ya corregidas (ver `en/diferencias.txt`), salvo las que dicen «en inglés, igual».
 
 ## Las que más importan
@@ -43,8 +43,11 @@ En inglés están ya corregidas (ver `en/diferencias.txt`), salvo las que dicen 
 - `capitulos/11-invariantes.md`, La grieta: `#[derive(Drop)]` no «ha aparecido varias veces»: una en el texto y otra en el visualizador.
 - `capitulos/11-invariantes.md`, apartado 4: dice que el invariante no se conoce hasta que se toca un campo, y el visualizador lo enseña desde el principio. Lo correcto es el texto.
 - `capitulos/14-confianza.md`, apartado 5: quien recomienda índices, `Slot` o las colecciones es la guía para agentes (`skills/rattle/SKILL.md`), no la guía.
+- `capitulos/14-confianza.md`, Conexiones: «El libro de Lean termina con el núcleo y los axiomas». El núcleo es su capítulo 24 de 27.
+- `capitulos/01-que-es.md`, ejercicio 1: pide «la pareja más pequeña», con `low` ya fijado en 100, y la solución da solo `high`.
+- `capitulos/15-proyecto.md`, apartado 4: «Cada rama del bucle es un lema», y el primero (`at_start`) y el último (`not_there`) no son ramas. Y «los dos casos salen con `omega`», pero solo se enseña uno.
 - `capitulos/15-proyecto.md`, ejercicio 2: pregunta «qué lema» y la solución da dos.
 - `capitulos/16-chuleta.md`, `<<` `>>`: falta que el desplazamiento no sea negativo.
-- `herramientas/trazar.py`, paso 2 de `10-induccion-1`: «0 + *s* = *s*» está al revés de lo que se ve en el panel.
+- `herramientas/trazar.py`, paso 2 de `10-induccion-1`: «0 + *s* = *s*» está al revés de lo que se ve en el panel, y ahí no hay ninguna *s*: pone `total ys`.
 - `herramientas/antt/src/Induccion.antt`: el comentario de encima de `total-cero` habla de otro lema.
 - `widgets/rutas.mjs`: con un solo apartado «A fondo» dice «los 1 apartados «A fondo» llevan». Pasa en los capítulos con uno. Se copia de `sql-acinstitut/widgets/rutas.mjs`.

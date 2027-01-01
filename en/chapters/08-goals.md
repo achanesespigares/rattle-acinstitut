@@ -86,7 +86,7 @@ You almost never have to write that. With one line in `proofs/Lib.antt`, a tacti
 pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
 ```
 
-With that line, the goal for `max` doesn't need an answer. You only see the ones that are left.
+With that line, the goal for `max` doesn't need an answer. You only see the goals that are still open.
 
 | Tactic | What it's for |
 |---|---|
@@ -138,7 +138,7 @@ The programs we've proved so far went straight from top to bottom. In a loop, th
 
 1. **Data and question.** In `let c = a - b;` with `requires { b ≤ a }`, say what's known and what has to be proved for the subtraction.
 2. **Reading a counterexample.** `omega` rejects `a * 2 < 256` with `a` = 128. In your program, `a` is always less than 100. What's missing?
-3. **Choosing a tactic.** Which one would you start with? (a) `above 5 [ 3, 8 ] ≡ 1`. (b) From `a < 256`, that `a - b < 256`. (c) Something that depends on an `if`.
+3. **Choosing a tactic.** Which one would you start with? (a) `above 5 [ 3, 8 ] ≡ 1`. (b) `a - b < 256`, when you know that `a < 256`. (c) Something that depends on an `if`.
 
 ## Answers
 

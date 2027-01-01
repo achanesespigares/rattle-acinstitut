@@ -83,7 +83,7 @@ The same file, without the first line and compiled with Rust, gives exactly the 
 In the dialect, the verdict says that the program doesn't do anything undefined with memory. It doesn't say that the program counts correctly: it may panic, never end or print a wrong result.
 :::
 
-Of the programs in that folder, six end in a panic, and they're verified all the same. That isn't a contradiction: stopping in time is safe.
+Of the programs in `tests/first_programs`, six end in a panic, and they're verified all the same. That isn't a contradiction: stopping in time is safe.
 
 ### 3 · The two ways to write a program
 
