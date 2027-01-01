@@ -1,7 +1,6 @@
 # Erratas del original en español
 
-Lo que han visto los cuatro revisores y el último lector de la edición en inglés (1·I·2027) al comprobar cada afirmación. El español no se ha tocado: lo decide Tony.
-En inglés están ya corregidas (ver `en/diferencias.txt`), salvo las que dicen «en inglés, igual».
+**Corregidas en el español el 1·I·2027, con el sí de Tony.** Esta es la lista de lo que vieron los cuatro revisores y el último lector de la edición en inglés al comprobar cada afirmación; se guarda como registro. Un revisor que no las había escrito comprobó las frases nuevas, y de ahí salieron más arreglos, en los dos idiomas: el pie de la figura del capítulo 1, el ejercicio 2 del 9, la definición y la caracterización del 6, las ramas con lema del 15 y `Even` sin `Drop` del 11.
 
 ## Las que más importan
 

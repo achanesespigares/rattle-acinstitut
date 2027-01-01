@@ -43,7 +43,7 @@ Rattle se publicó el 17 de diciembre de 2026 como avance de investigación. Com
 | El código… | Está comprobado así |
 |---|---|
 | copiado del repositorio oficial | Se cita el fichero. Es código de sus autores, tal como está publicado. |
-| en AnTT, el lenguaje de las demostraciones | Se ha pasado por el demostrador AnTT, compilado desde el repositorio oficial. |
-| en Rattle, escrito para el libro | Sigue la guía oficial y su resultado se ha comprobado con la versión equivalente en Rust. **No** ha pasado por el compilador de Rattle. |
+| en AnTT, el lenguaje de las demostraciones | Se ha pasado por el demostrador AnTT, compilado desde el repositorio oficial, menos los bloques que necesitan el compilador de Rattle. |
+| en Rattle, escrito para el libro | Sigue la guía oficial y su resultado se ha comprobado, en la mayoría de los casos, con la versión equivalente en Rust. **No** ha pasado por el compilador de Rattle. |
 
 En los visualizadores, los valores salen de simular el programa. Las metas siguen las reglas de la guía oficial y están escritas para leerse: el compilador las imprime con otro formato, que verás en el capítulo 8. La lista completa está en [Qué está comprobado y cómo](17-comprobaciones.md).

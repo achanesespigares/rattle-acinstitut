@@ -105,7 +105,7 @@ search = record {
 
 ### 4 · Los lemas
 
-Cada rama del bucle es un lema. **Al empezar** no se ha descartado nada:
+Las dos ramas que acortan el tramo tienen su lema, y la entrada y la salida también. **Al empezar** no se ha descartado nada:
 
 ```antt
 pub at_start : (xs : List ℕ) (key : ℕ) → Outside xs key 0 (length xs)
@@ -132,7 +132,7 @@ pub not_there : (xs : List ℕ) (key low high : ℕ)
 not_there xs key low high out empty j = grind (out.0 j, out.1 j)
 ```
 
-Falta que el tramo **se acorte** en las dos ramas, que es la medida. Los dos casos salen con `omega`:
+Falta que el tramo **se acorte** en las dos ramas, que es la medida. Los dos casos salen con `omega`. Este es el que acompaña a `drop_left`:
 
 ```antt
 pub shorter_left : (low high : ℕ) → low < high → high - (low + (high - low) / 2 + 1) < high - low
@@ -143,7 +143,7 @@ shorter_left low high h = omega
 
 | Error | Qué meta no sale |
 |---|---|
-| `mid = (low + high) / 2` | La suma no cabe con listas enormes. |
+| `mid = (low + high) / 2` | Que la suma cabe, si los índices son de 32 bits, como en Java, y la lista es enorme. Aquí cabe siempre: ninguna lista es tan larga como para que desborde. |
 | `while low <= high` | `items[mid]` puede quedar fuera, con la lista vacía por ejemplo. |
 | `low = mid` en lugar de `mid + 1` | La medida: con `high = low + 1`, `mid` es `low` y el tramo no se acorta. |
 | devolver `Some(low)` si no está | `hit`: ese elemento no es la clave. |
@@ -194,7 +194,7 @@ La búsqueda binaria descarta la mitad en cada paso, así que da pocas vueltas. 
 ## Ejercicios
 
 1. **A mano.** Haz la tabla de `low`, `high` y `mid` al buscar 3 en `[2, 5, 8, 12, 16, 23, 38]`.
-2. **Sin orden.** Quita el `requires`. ¿Qué lema deja de poder usarse? Da una lista de tres elementos en la que el programa falle.
+2. **Sin orden.** Quita el `requires`. ¿Qué lemas dejan de poder usarse? Da una lista de tres elementos en la que el programa falle.
 3. **La primera aparición.** Con repetidos, `search` puede devolver cualquiera. Escribe el `ensures` de una versión que devuelva la primera.
 4. **Contar vueltas.** ¿Cuántas vueltas da como mucho con 7 elementos? ¿Y con un millón?
 

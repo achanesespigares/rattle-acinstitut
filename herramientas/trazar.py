@@ -54,7 +54,7 @@ T = "total-append : (xs ys : List ℕ)\n    → total (xs ++ ys) ≡ total xs + 
 traza("10-induccion-1", "La suma de dos listas juntas", "inducción",
  "Sumar dos listas pegadas da lo mismo que sumarlas por separado. AnTT enseña por qué hace falta la inducción.", [
  (T + "total-append xs ys = omega\n", 3, "Primer intento: que lo haga la táctica. No puede. Para `omega`, `total xs` es un número desconocido, y propone valores que romperían la igualdad."),
- (T + "total-append [] ys = ?vacia\ntotal-append (x ∷ xs) ys = ?paso\n", 3, "Se separan los dos casos de la primera lista. Ahora `total` **puede calcular**: fíjate en las líneas «calculado». La primera meta es 0 + *s* = *s*."),
+ (T + "total-append [] ys = ?vacia\ntotal-append (x ∷ xs) ys = ?paso\n", 3, "Se separan los dos casos de la primera lista. Ahora `total` **puede calcular**: fíjate en las líneas «calculado». La primera meta es `total ys` = 0 + `total ys`."),
  (T + "total-append [] ys = omega\ntotal-append (x ∷ xs) ys = omega\n", 4, "El caso vacío ya está. En el otro, `omega` sigue sin relacionar `total (xs ++ ys)` con `total xs`: eso es justo lo que se quiere demostrar, para una lista más corta."),
  (T + "total-append [] ys = omega\ntotal-append (x ∷ xs) ys =\n    let ih = total-append xs ys in ?\n", 5, "Se llama a la propia demostración con `xs`, que es más corta. `ih` es la **hipótesis de inducción**, y aparece entre lo que se sabe."),
  (T + "total-append [] ys = omega\ntotal-append (x ∷ xs) ys = omega (total-append xs ys)\n", 4, "Con ese hecho en la mano, queda una suma: `omega` la cierra. Dos líneas demuestran el resultado para todas las listas."),

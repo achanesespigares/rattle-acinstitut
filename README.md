@@ -15,10 +15,10 @@ widgets/rutas.mjs             el interruptor de las dos rutas
 datos/pasos/                  los pasos de cada visualizador
 herramientas/pasos.py         escribe los pasos (simula los programas)
 herramientas/trazar.py        pasa por AnTT las demostraciones de los capítulos 8 y 10 y guarda lo que contesta
-herramientas/comprobar.sh     comprueba todo lo de AnTT y los programas en Rust
+herramientas/comprobar.sh     comprueba las definiciones y los lemas de herramientas/antt y los programas en Rust
 herramientas/vista.py         una vista previa del libro en una sola página, sin MyST
 herramientas/antt/            las definiciones y lemas del libro
-herramientas/rust/            los programas del libro en Rust corriente
+herramientas/rust/            la mayoría de los programas del libro, en Rust corriente
 estilo/                       piel AC Institut
 .github/workflows/            publicación automática
 ```

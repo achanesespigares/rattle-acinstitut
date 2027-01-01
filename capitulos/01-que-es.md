@@ -41,7 +41,7 @@ El **programa** se escribe en Rattle, con la sintaxis de Rust. Las **demostracio
 :alt: El fichero punto rt pasa por el frontal del compilador y se convierte en MIR. AnTT demuestra que MIR cumple el contrato. El generador de código, también demostrado, lo convierte en un ejecutable x86.
 :width: 100%
 
-El camino de un programa. En vino, lo que está demostrado; en gris, aquello en lo que hay que confiar.
+El camino de un programa. En vino, lo que cubren las demostraciones; en gris, el paso que no está demostrado. En él hay que confiar, y también en AnTT, que comprueba las demostraciones (capítulo 14).
 ```
 
 - El **frontal** lee tu fichero `.rt` y lo traduce a **MIR**, un lenguaje intermedio más sencillo y con un significado matemático definido.
@@ -75,7 +75,7 @@ La verificación formal no es nueva. CompCert, un compilador de C demostrado, es
 
 La apuesta de los autores de Rattle es que ese coste está cambiando. Si un modelo de lenguaje escribe el programa y también la demostración, un comprobador pequeño y mecánico puede decir si la demostración vale. No hace falta fiarse de quien la escribió, sea persona o máquina. Lo que sí hay que leer con cuidado es el **contrato**, porque dice qué se ha demostrado.
 
-Es la misma idea que cierra el libro de Lean: comprobar una demostración es mucho más fácil que encontrarla.
+El libro de Lean termina con una idea parecida: Lean no adivina teoremas, comprueba los que alguien sabe demostrar. Y comprobar una demostración es mucho más fácil que encontrarla.
 ::::
 
 ## Conexiones
@@ -89,7 +89,7 @@ Todo esto suena bien sobre el papel. ¿Qué hace falta para tenerlo en un ordena
 
 ## Ejercicios
 
-1. **Casos que engañan.** Con `u8`, ¿cuál es la pareja más pequeña `low < high`, tomando `low = 100`, con la que `(low + high) / 2` da un resultado equivocado?
+1. **Casos que engañan.** Con `u8` y `low = 100`, ¿cuál es el `high` más pequeño con el que `(low + high) / 2` da un resultado equivocado?
 2. **Cuántas pruebas.** ¿Cuántas llamadas distintas admite una función con dos parámetros `u8`? ¿Y con dos `u64`? ¿Qué dice eso de probar todos los casos?
 3. **El peldaño justo.** Di qué peldaño de la escalera necesita cada frase: «no se cuelga», «ordena la lista», «no corrompe la memoria».
 

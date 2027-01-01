@@ -88,8 +88,8 @@ fn count_above(readings: &[u32], limit: u32) -> usize
 
 Hay dos maneras de decir lo mismo:
 
-- **Definir** el resultado: «es `above limit xs`».
-- **Caracterizarlo** por sus propiedades: «no es menor que ninguno de los elementos, y es uno de ellos».
+- **Definir** el resultado: «es `largest xs`», con la función del ejercicio 1.
+- **Caracterizarlo** por sus propiedades, si la lista no está vacía: «no es menor que ninguno de los elementos, y es uno de ellos».
 
 La primera suele ser más fácil de usar en las demostraciones. La segunda, más fácil de leer, y deja libertad al programa. Para ordenar una lista, por ejemplo, se pide que el resultado esté ordenado y tenga los mismos elementos, sin decir por qué método.
 

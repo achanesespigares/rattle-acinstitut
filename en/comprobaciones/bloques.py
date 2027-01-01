@@ -28,9 +28,7 @@ APARTE = {
     ("17", "herramientas/antt/src", "en/antt/src"), ("17", "herramientas/rust/programas.rs", "en/rust/programs.rs"),
     ("17", "computed", None),                       # en inglés no hay que decir cómo se traduce
     # una frase aclarada o corregida, que nombra algo de más o cambia de ejemplo (en/diferencias.txt)
-    ("04", None, "larger"), ("05", None, "below_end"), ("06", "above limit xs", "largest xs"), ("06", None, "cond"), ("07", "grind", "grind_qf"),
-    ("09", None, "count"), ("09", None, "n"), ("11", None, "Even"),
-    ("01", "low < high", "high"), ("03", None, "tests/first_programs"), ("15", None, "drop_left"),
+    ("04", None, "larger"), ("06", None, "cond"), ("03", None, "tests/first_programs"),
 }
 mal = []
 

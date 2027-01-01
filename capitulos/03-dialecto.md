@@ -9,7 +9,7 @@ subtitle: El dialecto de Rust, una línea que cambia las reglas
 
 ## Punto de partida
 
-Tienes un programa de Rust que ya funciona. Cuenta las palabras de un texto:
+Tienes un programa de Rust que ya funciona. Cuenta las palabras de un texto. Esta es la parte que limpia cada palabra:
 
 ```rust
 fn normalize(word: &str) -> String {
@@ -32,7 +32,7 @@ No. Basta con una línea al principio del fichero:
 #![dialect(Rust)]
 ```
 
-En este **dialecto** las operaciones se comportan como en Rust: si algo va mal, el programa se detiene. Y el compilador demuestra solo, sin que escribas nada, que el programa es **seguro**.
+En este **dialecto** las operaciones se comportan como en un programa de desarrollo de Rust: si algo va mal, el programa se detiene. Y el compilador demuestra, casi siempre sin que escribas nada, que el programa es **seguro**.
 
 ## Construcción
 
@@ -66,7 +66,7 @@ fn count_words(words: &[String]) -> Vec<WordCount> {
 
 *Del repositorio oficial: [`tests/first_programs/word_frequency`](https://github.com/anthropics/rattle/blob/main/rattle/tests/first_programs/word_frequency/src/main.rt).*
 
-Con el texto que lleva dentro, el programa escribe:
+Con el texto que lleva dentro, la salida del programa empieza así:
 
 ```
 Words: 31

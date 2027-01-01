@@ -27,6 +27,6 @@ pub below-length : (limit : ℕ) (xs : List ℕ) → length (below limit xs) ≤
 below-length limit [] = omega
 below-length limit (x ∷ xs) = grind (lengths, below-length limit xs)
 
--- Contar es medir la lista de los que cumplen (solucionario).
+-- Un cero delante no cambia la suma (solucionario).
 pub total-cero : (xs : List ℕ) → total (0 ∷ xs) ≡ total xs
 total-cero xs = omega

@@ -41,7 +41,7 @@ The **program** is written in Rattle, with Rust's syntax. The **proofs** are wri
 :alt: The .rt file goes through the compiler's front end and becomes MIR. AnTT proves that the MIR meets the contract. The code generator, which is proved too, turns the MIR into an x86 executable.
 :width: 100%
 
-The path a program follows. Burgundy shows what the proofs cover; gray shows the step that isn't proved, so you have to trust it.
+The path a program follows. Burgundy shows what the proofs cover; gray shows the step that isn't proved. You have to trust that step, and also AnTT, which checks the proofs (Chapter 14).
 ```
 
 - The **front end** reads your `.rt` file and translates it to **MIR**, a simpler intermediate language with a defined mathematical meaning.

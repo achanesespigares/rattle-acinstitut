@@ -132,7 +132,7 @@ Un buen hábito: cuando una función quede demostrada, estropea el cuerpo a prop
 
 ## La grieta
 
-Todos los programas hasta aquí iban de arriba abajo. En un bucle, la misma línea se ejecuta mil veces con valores distintos. ¿Qué se sabe en la vuelta 537? [Bucles: invariante y medida](09-bucles.md).
+Los programas que hemos demostrado hasta aquí iban de arriba abajo. En un bucle, la misma línea se ejecuta mil veces con valores distintos. ¿Qué se sabe en la vuelta 537? [Bucles: invariante y medida](09-bucles.md).
 
 ## Ejercicios
 

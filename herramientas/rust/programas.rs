@@ -1,4 +1,4 @@
-// Los programas propios del libro escritos en Rust corriente, para comprobar sus resultados.
+// Programas del libro escritos en Rust corriente, para comprobar sus resultados.
 // rustc programas.rs && ./programas
 fn double(n: u8) -> u8 { n + n }
 fn max(x: u8, y: u8) -> u8 { if x < y { y } else { x } }

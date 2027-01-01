@@ -81,7 +81,7 @@ La segunda promesa habla del **futuro**: el vector final será el de antes con `
 :class: afondo
 ### 5 · Un valor que aún no existe
 
-¿Cómo se demuestra algo sobre `result.new` antes de que quien llama lo haya escrito? La técnica se llama **profecía**: se le pone nombre al valor final, se razona con ese nombre y, cuando el préstamo termina, se averigua cuál era. RustHornBelt (2022) la llevó a Rust, y la lógica de Rattle se apoya en ese trabajo.
+¿Cómo se demuestra algo sobre `result.new` antes de que quien llama lo haya escrito? La técnica se llama **profecía**: se le pone nombre al valor final, se razona con ese nombre y, cuando el préstamo termina, se averigua cuál era. RustHorn la llevó a Rust, RustHornBelt (2022) demostró que también funciona cuando hay código `unsafe` por debajo, y la lógica de Rattle se apoya en ese trabajo.
 
 El **comprobador de préstamos** asegura que hay un solo escritor. Gracias a eso, si tienes `&mut a`, nadie más está cambiando `a`, y «el valor de antes» y «el de después» tienen sentido. En un lenguaje donde varios punteros pueden escribir en el mismo sitio, este contrato no bastaría.
 ::::
@@ -93,7 +93,7 @@ El **comprobador de préstamos** asegura que hay un solo escritor. Gracias a eso
 
 ## La grieta
 
-Hemos visto metas cerrarse solas, con una etiqueta que ponía `omega` o `grind`. ¿Y cuando no se cierran? ¿Qué aspecto tiene una meta de verdad y cómo se responde? [Leer una meta](08-metas.md).
+Hemos visto metas cerrarse solas, con una etiqueta que ponía `omega` o `grind_qf`. ¿Y cuando no se cierran? ¿Qué aspecto tiene una meta de verdad y cómo se responde? [Leer una meta](08-metas.md).
 
 ## Ejercicios
 

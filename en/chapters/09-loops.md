@@ -170,6 +170,6 @@ If you can't get the goal `loop-i-preserved` to close, don't try another tactic 
 ## Answers
 
 1. `max best (largest remaining) ≡ largest items`. On entry, the maximum of 0 and `largest items` is `largest items`. On exit, `largest [] = 0`, which leaves `best`.
-2. It's true on every pass, because you never count more than there are. But on its own it doesn't work as an invariant: it isn't preserved. If `count` were already equal to the length, adding one more would break it. You also have to say how many remain, as the second part of our invariant does. And it isn't enough for the promise either: a program that always returns 0 meets it too.
+2. It's true on every pass, because you never count more than there are. But on its own it doesn't work as an invariant: it isn't preserved. If `count` were already equal to the length, adding 1 would break it. You also have to say how many remain, as the second part of our invariant does. And it isn't enough for the promise either: a program that always returns 0 meets it too.
 3. `high - low`. It goes down by 1 in both cases.
-4. If `n` starts at zero, the loop never ends, because half of zero is zero. And for the other numbers, nobody knows whether it always ends: that's the Collatz conjecture. A measure, a number that went down on every pass, would prove it. You can write the loop in the Rust dialect, but not in a `#[total]` function.
+4. If `n` starts at 0, the loop never ends, because half of 0 is 0. And for the other natural numbers, nobody knows whether it always ends: that's the Collatz conjecture. A measure, a natural number that went down on every pass, would prove it. You can write the loop in the Rust dialect, but not in a `#[total]` function.

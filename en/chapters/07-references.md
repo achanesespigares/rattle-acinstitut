@@ -81,7 +81,7 @@ The second promise is about the **future**: the final vector will be the old one
 :class: afondo
 ### 5 · A value that doesn't exist yet
 
-How do you prove something about `result.new` before the caller has written it? The technique is called **prophecy**: you give the final value a name, you reason with that name and, when the borrow ends, you find out what it was. RustHorn brought it to Rust, RustHornBelt (2022) proved that it also works when there's unsafe code underneath, and Rattle's logic builds on that work.
+How do you prove something about `result.new` before the caller has written it? The technique is called **prophecy**: you give the final value a name, you reason with that name and, when the borrow ends, you find out what it was. RustHorn brought it to Rust, RustHornBelt (2022) proved that it also works when there's `unsafe` code underneath, and Rattle's logic builds on that work.
 
 The **borrow checker** makes sure that there's only one writer. Thanks to that, if you hold `&mut a`, nobody else is changing `a`, and “the value before” and “the value after” make sense. In a language where several pointers can write to the same place, this contract wouldn't be enough.
 ::::

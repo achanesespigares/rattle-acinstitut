@@ -21,13 +21,13 @@
 -- Y la suma no desborda: `count + 1` no pasa de la longitud, que cabe en un `usize`.⟹-- And the addition doesn't overflow: `count + 1` is never more than the length, which fits in a `usize`.
 -- Los otros dos invariantes de la tabla, y el del ejercicio 1.⟹-- The other two invariants in the table, and the one from Exercise 1.
 -- Capítulo 10: lemas por inducción.⟹-- Chapter 10: lemmas by induction.
--- Contar es medir la lista de los que cumplen (solucionario).⟹-- Adding a 0 at the front doesn't change the total (answers).
+-- Un cero delante no cambia la suma (solucionario).⟹-- Adding a 0 at the front doesn't change the total (answers).
 -- Capítulo 15: la búsqueda binaria, demostrada como matemática.⟹-- Chapter 15: binary search, proved as mathematics.
 -- Ordenada: si `i ≤ j`, el elemento de `i` no pasa del de `j`.⟹-- Sorted: if `i ≤ j`, the element at `i` is no greater than the one at `j`.
 -- Lo que se sabe en cada vuelta: fuera de [low, high) no está la clave.⟹-- What we know on each pass: the key isn't outside [low, high).
 -- El tramo se acorta en las dos ramas: es la medida del bucle.⟹-- The range gets shorter in both branches: it's the measure of the loop.
 # ── herramientas/rust/programas.rs
-// Los programas propios del libro escritos en Rust corriente, para comprobar sus resultados.⟹// The book's own programs written in ordinary Rust, to check their results.
+// Programas del libro escritos en Rust corriente, para comprobar sus resultados.⟹// Programs from the book written in ordinary Rust, to check their results.
 // rustc programas.rs && ./programas⟹// rustc programs.rs && ./programs
 // todas las entradas permitidas de `middle`⟹// every allowed input of `middle`
 "todo coincide"⟹"everything matches"
@@ -54,6 +54,6 @@ cat "$d/salida.txt"⟹cat "$d/output.txt"
 [02] # comprueba lo que ha cambiado⟹# checks what has changed
 [02] # solo lo que empieza por «small»⟹# only what starts with “small”
 [02] # comprueba el crate entero: el veredicto⟹# checks the whole crate: the verdict
-[17] sh herramientas/comprobar.sh        # AnTT y Rust⟹sh en/check.sh                    # AnTT and Rust, from the folder of the book's repository
+[17] sh herramientas/comprobar.sh        # AnTT y Rust⟹sh en/check.sh                    # AnTT and Rust
 [17] python3 herramientas/pasos.py       # los visualizadores⟹python3 en/construye.py           # the viewers
 [17] python3 herramientas/trazar.py      # los paneles con la salida real⟹python3 en/construye.py --antt    # the panels with the real output

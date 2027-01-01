@@ -123,7 +123,7 @@ And from the outside, the invariant **can't be seen**. If you want whoever uses 
 
 ## What is still missing
 
-There's a `#[derive(Drop)]` above `Even`, and we haven't said what it's for. What happens if you remove it? The program stops compiling, for a reason that doesn't exist in Rust: [Linear types and panics](12-linear.md).
+There's a `#[derive(Drop)]` above `Even`, and we haven't said what it's for. What happens if you remove it? A program that creates an `Even` and lets it get lost doesn't compile, for a reason that doesn't exist in Rust: [Linear types and panics](12-linear.md).
 
 ## Exercises
 

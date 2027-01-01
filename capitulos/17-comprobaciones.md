@@ -19,9 +19,9 @@ Los bloques de AnTT que hablan de metas generadas por el compilador (los que men
 
 ## Lo que ha pasado por Rust
 
-Los programas propios del libro tienen una versión en Rust corriente en `herramientas/rust/programas.rs`, y sus resultados coinciden con los del texto. `middle` se ha probado con todas las parejas permitidas de `u8`. La versión que desborda se detiene en modo de desarrollo y devuelve 22 en modo optimizado, como dice el capítulo 1.
+La mayoría de los programas propios del libro tienen una versión en Rust corriente en `herramientas/rust/programas.rs`, y sus resultados coinciden con los del texto. Faltan cuatro: `add`, `capped_sum`, el `next` de `Even` y el `max` que devuelve 255. `middle` se ha probado con todas las parejas permitidas de `u8`. La versión que desborda se detiene en modo de desarrollo y devuelve 22 en modo optimizado, como dice el capítulo 1.
 
-Los dos programas del repositorio que cita el capítulo 3, sin su primera línea, compilan con Rust y escriben exactamente la salida que sus autores guardan junto a ellos.
+El programa del repositorio que cita el capítulo 3, sin su primera línea, compila con Rust y escribe exactamente la salida que sus autores guardan junto a él.
 
 ## Lo que no se ha comprobado
 
@@ -42,8 +42,11 @@ En los visualizadores, la columna «Lo que corre» sale de simular el programa. 
 
 ## Cómo repetirlo
 
+Las órdenes se dan desde la carpeta del repositorio de este libro. La segunda línea vuelve a la revisión con la que se hizo el libro:
+
 ```sh
 git clone https://github.com/anthropics/rattle
+git -C rattle checkout 3237c14
 (cd rattle/antt && cargo build --release -p antt)
 export ANTT=$PWD/rattle/antt
 sh herramientas/comprobar.sh        # AnTT y Rust

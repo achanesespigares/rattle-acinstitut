@@ -19,7 +19,7 @@ The AnTT blocks about goals that the compiler generates (the ones that mention `
 
 ## What has gone through Rust
 
-Most of the book's own programs have a version in ordinary Rust in `en/rust/programs.rs`, and the results match the ones in the text. `middle` has been tested with every allowed pair of `u8`s. The version that overflows stops in a development build and returns 22 in an optimized build, as Chapter 1 says.
+Most of the book's own programs have a version in ordinary Rust in `en/rust/programs.rs`, and the results match the ones in the text. Four are missing: `add`, `capped_sum`, the method `next` of `Even` and the `max` that returns 255. `middle` has been tested with every allowed pair of `u8`s. The version that overflows stops in a development build and returns 22 in an optimized build, as Chapter 1 says.
 
 The program from the repository quoted in Chapter 3, without its first line, compiles with Rust and prints exactly the output that its authors keep next to it.
 
@@ -42,11 +42,14 @@ In the viewers, the column “What runs” comes from simulating the program. Th
 
 ## How to repeat it
 
+Run the commands from the folder of this book's repository. The second line goes back to the revision the book was made with:
+
 ```sh
 git clone https://github.com/anthropics/rattle
+git -C rattle checkout 3237c14
 (cd rattle/antt && cargo build --release -p antt)
 export ANTT=$PWD/rattle/antt
-sh en/check.sh                    # AnTT and Rust, from the folder of the book's repository
+sh en/check.sh                    # AnTT and Rust
 python3 en/construye.py           # the viewers
 python3 en/construye.py --antt    # the panels with the real output
 ```

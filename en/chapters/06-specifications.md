@@ -88,8 +88,8 @@ fn count_above(readings: &[u32], limit: u32) -> usize
 
 There are two ways to say the same thing:
 
-- **Define** the result: “it's `largest xs`”, with the function from the exercises.
-- **Characterize it** by its properties: “it isn't less than any of the elements, and it's one of them”.
+- **Define** the result: “it's `largest xs`”, with the function from Exercise 1.
+- **Characterize it** by its properties, if the list isn't empty: “it isn't less than any of the elements, and it's one of them”.
 
 The first is usually easier to use in proofs. The second is easier to read, and it leaves the program some freedom. For a function that sorts a list, for example, you ask for the result to be sorted and to have the same elements, without saying what method to use.
 

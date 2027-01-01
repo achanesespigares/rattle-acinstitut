@@ -120,7 +120,7 @@ pub fn max(x: u8, y: u8) -> u8
 }
 ```
 
-Se cumple: 255 no es menor que ningún `u8`. Y no es el máximo de nada. El compilador ha demostrado exactamente lo que se le ha pedido.
+Se cumple: 255 no es menor que ningún `u8`. Pero casi nunca es el máximo de *x* e *y*. El compilador ha demostrado exactamente lo que se le ha pedido.
 
 Un contrato que determina el máximo necesita tres cosas: que no sea menor que *x*, que no sea menor que *y* y que sea uno de los dos. En AnTT se puede comprobar que con eso ya no hay más que un resultado posible:
 

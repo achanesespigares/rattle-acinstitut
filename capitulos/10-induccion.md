@@ -13,7 +13,7 @@ Sumar 3 + 8 + 5 + 9 de una vez da 25. Sumar 3 + 8 por un lado, 5 + 9 por otro y 
 
 ## La pregunta
 
-¿Cómo se demuestra algo para **todas** las listas, si hay infinitas y cada una tiene una longitud distinta?
+¿Cómo se demuestra algo para **todas** las listas, si hay infinitas y pueden ser tan largas como se quiera?
 
 ## La idea
 

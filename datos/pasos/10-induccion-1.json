@@ -14,7 +14,7 @@
   },
   {
    "linea": 3,
-   "nota": "Se separan los dos casos de la primera lista. Ahora `total` **puede calcular**: fíjate en las líneas «calculado». La primera meta es 0 + *s* = *s*.",
+   "nota": "Se separan los dos casos de la primera lista. Ahora `total` **puede calcular**: fíjate en las líneas «calculado». La primera meta es `total ys` = 0 + `total ys`.",
    "codigo": "total-append : (xs ys : List ℕ)\n    → total (xs ++ ys) ≡ total xs + total ys\ntotal-append [] ys = ?vacia\ntotal-append (x ∷ xs) ys = ?paso\n",
    "crudo": "goal ?vacia in `total-append`\n    ys : List ℕ\n  ⊢ total ([] ++ ys) ≡ total [] + total ys\n    (calculado: total ys ≡ 0 + total ys)\n\ngoal ?paso in `total-append`\n    x : ℕ\n    xs : List ℕ\n    ys : List ℕ\n  ⊢ total (x ∷ xs ++ ys) ≡ total (x ∷ xs) + total ys\n    (calculado: x + total (xs ++ ys) ≡ x + total xs + total ys)"
   },

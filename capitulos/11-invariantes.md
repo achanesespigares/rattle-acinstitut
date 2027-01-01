@@ -111,7 +111,7 @@ El **modelo** es para quien usa el tipo. El **invariante**, para quien escribe s
 
 Se pide lo más tarde posible: cuando el valor se usa entero o cuando se devuelve el préstamo, y no después de cada asignación. Por eso un bucle que cambia un campo solo conserva lo que diga **su** invariante, y no el del tipo.
 
-Hay otro detalle que desconcierta. En un tipo con modelo, las demostraciones de un método no conocen el invariante hasta que el código toca un campo. Si una meta no sale y parece obvia por el invariante, una línea como `let _n = self.n;` puede bastar.
+Hay otro detalle que desconcierta. En un tipo con modelo, las demostraciones de un método no conocen el invariante hasta que el código toca un campo (para simplificar, el visualizador de arriba lo enseña desde el principio). Si una meta no sale y parece obvia por el invariante, una línea como `let _n = self.n;` puede bastar.
 
 Y desde fuera, el invariante **no se ve**. Si quieres que quien usa `Even` sepa que el número es par, prométeselo en el `ensures` de un método.
 ::::
@@ -123,7 +123,7 @@ Y desde fuera, el invariante **no se ve**. Si quieres que quien usa `Even` sepa 
 
 ## La grieta
 
-`#[derive(Drop)]` ha aparecido varias veces sin explicación. ¿Qué pasa si se quita? El programa deja de compilar por un motivo que en Rust no existe: [Tipos lineales y pánico](12-lineales.md).
+Encima de `Even` hay un `#[derive(Drop)]`, y no hemos dicho para qué sirve. ¿Qué pasa si se quita? Un programa que cree un `Even` y lo deje perderse no compila, por un motivo que en Rust no existe: [Tipos lineales y pánico](12-lineales.md).
 
 ## Ejercicios
 

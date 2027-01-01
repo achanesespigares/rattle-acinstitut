@@ -53,7 +53,7 @@ cd rattle/antt
 cargo build --release -p antt
 ```
 
-Así se han comprobado todos los bloques de AnTT de este libro. Sus autores solo lo han probado a fondo en Linux x86-64.
+Así se han comprobado los bloques de AnTT de este libro, menos los que necesitan el compilador de Rattle. Sus autores solo han probado AnTT a fondo en Linux x86-64.
 :::
 
 ### 2 · Las carpetas de un crate
@@ -110,7 +110,7 @@ El compilador de Rattle está escrito en Rattle. ¿Quién compila el primero? An
 | 0 | Cargo | AnTT |
 | 1 | AnTT | Un compilador lento, sin demostrador |
 | 2 | La etapa 1 | El compilador completo |
-| 3 | La etapa 2 | Una versión rápida de construir |
+| 3 | La etapa 2 | Una versión de desarrollo, lo bastante rápida para ejecutar el optimizador |
 | 4 | La etapa 3 | Una versión optimizada |
 | 5 | La etapa 4 | Otra versión optimizada, idéntica **byte a byte** a la anterior |
 

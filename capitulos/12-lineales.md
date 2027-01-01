@@ -66,7 +66,7 @@ Escribir un `struct`, usarlo como siempre y recibir una queja de que se pierde. 
 
 ### 3 · El pánico aborta
 
-En Rust, un pánico va deshaciendo lo hecho y destruyendo valores por el camino. En Rattle no: el proceso **muere en el acto**, con la señal `SIGILL`, y no se ejecuta ningún destructor.
+En Rust, un pánico va saliendo de las llamadas pendientes y destruyendo sus valores por el camino. En Rattle no: el proceso **muere en el acto**, con la señal `SIGILL`, y no se ejecuta ningún destructor.
 
 Eso simplifica las demostraciones, porque no hay caminos ocultos. Y tiene una consecuencia práctica: no cuentes con un destructor para guardar los datos si algo va mal.
 

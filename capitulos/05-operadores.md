@@ -57,7 +57,7 @@ La meta es **falsa**, y eso es una buena noticia: no falta habilidad para demost
 - La **división** entre 2 no pide nada: el divisor es un número distinto de cero escrito en el código.
 - La **suma** `low + half` pide que quepa. Como no pasa de `high`, que ya es un `u8`, cabe.
 
-La parte matemática de esas dos últimas metas se puede comprobar aparte, en AnTT:
+La parte matemática de esa suma, y de la promesa `below_end`, se puede comprobar aparte, en AnTT:
 
 ```antt
 pub medio : (low high : ℕ) → low < high → low + (high - low) / 2 < high
@@ -139,14 +139,14 @@ En los contratos hemos usado `≤`, `+` y poco más. Para prometer que una funci
 
 ## Ejercicios
 
-1. **La condición.** ¿Qué hay que demostrar en `total / n`? ¿Y en `lista[i + 1]`? (Cuidado: son dos cosas.)
+1. **La condición.** ¿Qué hay que demostrar en `total / n`? ¿Y en `lista[i + 1]`? (Cuidado: en esta son dos cosas.)
 2. **Cuánto pedir.** Escribe el `requires` más débil que permite calcular `a * 10` con `a: u8`.
 3. **Con un `if`.** Escribe, sin `requires`, una función `capped_sum(a: u8, b: u8) -> u8` que devuelva `a + b` si cabe y 255 si no.
 4. **La conversión.** `let n: u32 = 300; n as u8`. ¿Qué hace Rust? ¿Y Rattle?
 
 ## Solucionario
 
-1. En `total / n`, que `n` no es cero. En `lista[i + 1]`, que `i + 1` cabe en un `usize` **y** que `i + 1` es menor que la longitud.
+1. En `total / n`, que `n` no es cero (y, con números con signo, que el cociente cabe). En `lista[i + 1]`, que `i + 1` cabe en un `usize` **y** que `i + 1` es menor que la longitud.
 2. `requires { a < 26 }`: 25 · 10 = 250 cabe, y 26 · 10 = 260 no.
 3. ```rattle
    #[total]

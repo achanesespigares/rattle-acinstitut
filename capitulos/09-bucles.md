@@ -90,7 +90,7 @@ pub al-entrar : (limit : ℕ) (readings : List ℕ) → Invariante limit reading
 al-entrar limit readings = (grind, omega)
 ```
 
-**Se conserva**, cuando `x` pasa del límite:
+**Se conserva**, cuando `x` pasa del límite (la otra rama es una meta aparte y se demuestra igual):
 
 ```antt
 pub se-conserva-si : (limit : ℕ) (readings : List ℕ) (count x : ℕ) (rest : List ℕ)
@@ -170,6 +170,6 @@ En la tabla ha aparecido `kept ++ below limit queda`. Para demostrar que ese inv
 ## Solucionario
 
 1. `max best (largest queda) ≡ largest items`. Al entrar, el máximo entre 0 y `largest items` es `largest items`. Al salir, `largest [] = 0` y queda `best`.
-2. Sí es invariante: nunca se cuentan más de los que hay. No basta: también lo cumple un programa que devuelva siempre 0.
+2. Esa desigualdad es verdad en todas las vueltas: nunca se cuentan más de los que hay. Pero sola no sirve de invariante, porque no se conserva: si `count` ya fuera igual a la longitud, sumar 1 la rompería. Hay que decir también cuántos quedan, como en la segunda parte de nuestro invariante. Y tampoco basta para demostrar la promesa: un programa que devuelva siempre 0 también cumple la desigualdad.
 3. `high - low`. En los dos casos baja en 1.
-4. Porque nadie sabe si termina siempre: es la conjetura de Collatz. Un número que bajara en cada vuelta la demostraría. El bucle se puede escribir, pero no en una función `#[total]`.
+4. Si `n` empieza en 0, el bucle no termina nunca, porque la mitad de 0 es 0. Y con los demás naturales, nadie sabe si termina siempre: es la conjetura de Collatz. Una medida, un número natural que bajara en cada vuelta, la demostraría. El bucle se puede escribir en el dialecto de Rust, pero no en una función `#[total]`.

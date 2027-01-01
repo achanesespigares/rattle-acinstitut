@@ -1,4 +1,4 @@
-// The book's own programs written in ordinary Rust, to check their results.
+// Programs from the book written in ordinary Rust, to check their results.
 // rustc programs.rs && ./programs
 fn double(n: u8) -> u8 { n + n }
 fn max(x: u8, y: u8) -> u8 { if x < y { y } else { x } }

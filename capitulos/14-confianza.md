@@ -92,7 +92,7 @@ pub fn at(&self, index: usize) -> &T
 
 El precio es que esas demostraciones se escriben **a mano**, en **lógica de separación**. Es una lógica en la que `P ∗ Q` no solo dice que se cumplen *P* y *Q*, sino que hablan de trozos **distintos** de memoria. Así se puede cambiar uno sin preocuparse por el otro.
 
-Es mucho más trabajo, y la guía recomienda evitarlo si se puede: índices, `Slot` o las colecciones de la biblioteca suelen bastar.
+Es mucho más trabajo, y la guía para agentes del repositorio recomienda evitarlo si se puede: índices, `Slot` o las colecciones de la biblioteca suelen bastar.
 
 ### 6 · Axiomas
 
@@ -103,7 +103,7 @@ Las funciones de C que llame tu programa entran por esta puerta: su contrato es 
 
 ## Conexiones
 
-- El libro de Lean termina con el núcleo y los axiomas. Aquí se añaden dos capas: la traducción del programa y el modelo de la máquina.
+- En el libro de Lean basta con confiar en el núcleo y en los axiomas. Aquí se añaden dos capas: la traducción del programa y el modelo de la máquina.
 - En ciencia es la diferencia entre un **modelo** y la realidad: la deducción puede ser impecable y el modelo, una aproximación. El capítulo siguiente cuenta un caso famoso, el de una búsqueda binaria demostrada y equivocada.
 
 ## La grieta

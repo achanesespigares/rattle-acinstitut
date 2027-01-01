@@ -105,7 +105,7 @@ search = record {
 
 ### 4 · The lemmas
 
-Each branch of the loop has its own lemma, and so do the entry and the exit. **At the start**, nothing has been thrown away:
+Each of the two branches that shorten the range has its own lemma, and so do the entry and the exit. **At the start**, nothing has been thrown away:
 
 ```antt
 pub at_start : (xs : List ℕ) (key : ℕ) → Outside xs key 0 (length xs)
@@ -143,7 +143,7 @@ shorter_left low high h = omega
 
 | Mistake | Which goal doesn't close |
 |---|---|
-| `mid = (low + high) / 2` | With Java's indices, the sum doesn't fit if the list is enormous. Here it always fits: no list is long enough to make it overflow. |
+| `mid = (low + high) / 2` | That the sum fits, if the indices are 32-bit, as in Java, and the list is enormous. Here it always fits: no list is long enough to make it overflow. |
 | `while low <= high` | `items[mid]` may be out of bounds: for example, with an empty list. |
 | `low = mid` instead of `mid + 1` | The measure: with `high = low + 1`, `mid` is `low` and the range doesn't get shorter. |
 | returning `Some(low)` if the key isn't there | `hit`: that element isn't the key. |

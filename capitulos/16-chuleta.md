@@ -51,7 +51,7 @@ En AnTT los espacios separan nombres: se escribe `n + 1` y `[ 1, 2 ]`, nunca `n+
 | `/` `%` | que el divisor no es cero y que cabe |
 | `a[i]` | que `i` está dentro |
 | `as` | que cabe en el tipo nuevo |
-| `<<` `>>` | que el desplazamiento es menor que el número de bits |
+| `<<` `>>` | que el desplazamiento no es negativo y es menor que el número de bits |
 | `f32`, `f64` | que no es NaN |
 
 ## Las tácticas
@@ -94,6 +94,6 @@ En AnTT los espacios separan nombres: se escribe `n + 1` y `[ 1, 2 ]`, nunca `n+
 |---|---|
 | `struct` se destruye solo | hace falta `#[derive(Drop)]` |
 | `+` se comprueba o da la vuelta | se demuestra, o se usa `wrapping_add` |
-| un pánico deshace lo hecho | un pánico aborta |
+| un pánico sale de las llamadas y destruye sus valores | un pánico aborta |
 | `unsafe`: «fíate» | `unsafe`: «demuéstralo a mano» |
 | Cargo | Bazel |
