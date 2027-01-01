@@ -1,0 +1,35 @@
+-- Chapters 5, 8 and 11: small goals, like the ones the compiler leaves, proved by hand.
+from Prim.Native.Nat use ℕ, ◌%◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌≤◌
+from std.Logic use inl, inr, ◌⊎◌
+from std.Path use ◌≡◌
+from book.Contracts use larger
+
+-- The `returns` goal of `max`, one for each branch of the `if`.
+pub branch-yes : (x y : ℕ) → x < y → y ≡ larger x y
+branch-yes x y taken = grind
+
+pub branch-no : (x y : ℕ) → y ≤ x → x ≡ larger x y
+branch-no x y taken = grind
+
+-- The two together: the result `r` is `y` in one branch and `x` in the other.
+pub returns : (x y r : ℕ) → ((x < y) × (r ≡ y)) ⊎ ((y ≤ x) × (r ≡ x)) → r ≡ larger x y
+returns x y r branch = elim branch [ inl up ↦ grind | inr down ↦ grind ]
+
+-- The sum of two halves fits in a `u8`.
+pub halves : (a b : ℕ) → a < 256 → b < 256 → a / 2 + b / 2 < 256
+halves a b pa pb = omega
+
+-- The midpoint without overflowing.
+pub midpoint : (low high : ℕ) → low < high → low + (high - low) / 2 < high
+midpoint low high h = omega
+
+-- The invariant of `Even` is preserved when you add 2.
+pub still-even : (n : ℕ) → n % 2 ≡ 0 → (n + 2) % 2 ≡ 0
+still-even n even = omega
+
+-- Answers 8 and 11.
+pub difference-fits : (a b : ℕ) → a < 256 → a - b < 256
+difference-fits a b h = omega
+
+pub sum-of-evens : (a b : ℕ) → a % 2 ≡ 0 → b % 2 ≡ 0 → (a + b) % 2 ≡ 0
+sum-of-evens a b pa pb = omega

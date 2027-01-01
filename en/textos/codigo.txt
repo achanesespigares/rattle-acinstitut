@@ -1,0 +1,59 @@
+# Los comentarios y los textos de los programas, «español⟹inglés», enteros (codigo.py). Los de los capítulos llevan el número delante.
+# ── herramientas/antt/src
+-- Comprobaciones del libro «Mirar y ver · Rattle». Cada módulo es un capítulo.⟹-- The checks for the book “Mirar y ver · Rattle”. Each module is a chapter.
+-- Capítulo 4: la especificación de `max` y lo que se puede deducir de ella.⟹-- Chapter 4: the specification of `max` and what can be deduced from it.
+-- Las dos propiedades juntas determinan el valor: no hay otro máximo posible.⟹-- The two properties together determine the value: there's no other possible maximum.
+-- Capítulo 6: escribir especificaciones.⟹-- Chapter 6: writing specifications.
+-- Solucionario 6.5: la resta se para en 0.⟹-- Answer 6.5: subtraction stops at 0.
+-- Capítulos 5, 8 y 11: metas pequeñas, como las que deja el compilador, demostradas a mano.⟹-- Chapters 5, 8 and 11: small goals, like the ones the compiler leaves, proved by hand.
+-- La meta `returns` de `max`, una por cada rama del `if`.⟹-- The `returns` goal of `max`, one for each branch of the `if`.
+-- Las dos juntas: el resultado `r` es `y` en una rama y `x` en la otra.⟹-- The two together: the result `r` is `y` in one branch and `x` in the other.
+-- La suma de dos mitades cabe en un `u8`.⟹-- The sum of two halves fits in a `u8`.
+-- El punto medio sin desbordar.⟹-- The midpoint without overflowing.
+-- El invariante de `Even` se conserva al sumar 2.⟹-- The invariant of `Even` is preserved when you add 2.
+-- Solucionario 8 y 11.⟹-- Answers 8 and 11.
+-- Capítulo 9: las obligaciones del bucle de `count_above`, enunciadas a mano.⟹-- Chapter 9: the obligations of the loop in `count_above`, stated by hand.
+-- El invariante: lo contado más lo que falta por contar es el total,⟹-- The invariant: what's been counted plus what's left to count is the total,
+-- y lo contado más lo que queda no pasa de la longitud.⟹-- and what's been counted plus what remains is never more than the length.
+-- 1. Vale al entrar.⟹-- 1. It holds on entry.
+-- 2. Si vale antes de una vuelta, vale después.⟹-- 2. If it holds before a pass, it holds after it.
+-- 3. Al salir, no queda nada, y el invariante es el `ensures`.⟹-- 3. On exit, nothing remains, and the invariant is the `ensures`.
+-- Y la suma no desborda: `count + 1` no pasa de la longitud, que cabe en un `usize`.⟹-- And the addition doesn't overflow: `count + 1` is never more than the length, which fits in a `usize`.
+-- Los otros dos invariantes de la tabla, y el del ejercicio 1.⟹-- The other two invariants in the table, and the one from Exercise 1.
+-- Capítulo 10: lemas por inducción.⟹-- Chapter 10: lemmas by induction.
+-- Contar es medir la lista de los que cumplen (solucionario).⟹-- Adding a 0 at the front doesn't change the total (answers).
+-- Capítulo 15: la búsqueda binaria, demostrada como matemática.⟹-- Chapter 15: binary search, proved as mathematics.
+-- Ordenada: si `i ≤ j`, el elemento de `i` no pasa del de `j`.⟹-- Sorted: if `i ≤ j`, the element at `i` is no greater than the one at `j`.
+-- Lo que se sabe en cada vuelta: fuera de [low, high) no está la clave.⟹-- What we know on each pass: the key isn't outside [low, high).
+-- El tramo se acorta en las dos ramas: es la medida del bucle.⟹-- The range gets shorter in both branches: it's the measure of the loop.
+# ── herramientas/rust/programas.rs
+// Los programas propios del libro escritos en Rust corriente, para comprobar sus resultados.⟹// The book's own programs written in ordinary Rust, to check their results.
+// rustc programas.rs && ./programas⟹// rustc programs.rs && ./programs
+// todas las entradas permitidas de `middle`⟹// every allowed input of `middle`
+"todo coincide"⟹"everything matches"
+# ── herramientas/comprobar.sh
+# Comprueba las demostraciones con AnTT y los resultados de los programas con Rust.⟹# Checks the proofs with AnTT and the results of the programs with Rust.
+# ANTT=/ruta/a/rattle/antt sh herramientas/comprobar.sh⟹# ANTT=/path/to/rattle/antt sh en/check.sh
+Falta ANTT: la carpeta antt del repositorio de Rattle, ya compilada⟹ANTT is missing: the antt folder of the Rattle repository, already built
+aqui=$(cd⟹here=$(cd
+"$aqui/antt/src"⟹"$here/antt/src"
+RUTA_ANTT⟹ANTT_PATH
+"$aqui/antt/antt-project.json"⟹"$here/antt/antt-project.json"
+src > salida.txt⟹src > output.txt
+cat "$d/salida.txt"⟹cat "$d/output.txt"
+"$d/salida.txt" | tail⟹"$d/output.txt" | tail
+"$aqui/rust/programas.rs" -o "$d/programas" && "$d/programas"⟹"$here/rust/programs.rs" -o "$d/programs" && "$d/programs"
+# ── los capítulos
+[02] # de cuatro a seis horas; puede pasar una hora sin escribir nada⟹# four to six hours; it may go an hour without printing anything
+[02] echo hola⟹echo hello
+[02] la regla que lo construye⟹the rule that builds it
+[02] el código y sus contratos⟹the code and its contracts
+[02] las definiciones que usan los contratos⟹the definitions that the contracts use
+[02] los invariantes de los bucles⟹the loop invariants
+[02] las demostraciones⟹the proofs
+[02] # comprueba lo que ha cambiado⟹# checks what has changed
+[02] # solo lo que empieza por «small»⟹# only what starts with “small”
+[02] # comprueba el crate entero: el veredicto⟹# checks the whole crate: the verdict
+[17] sh herramientas/comprobar.sh        # AnTT y Rust⟹sh en/check.sh                    # AnTT and Rust, from the folder of the book's repository
+[17] python3 herramientas/pasos.py       # los visualizadores⟹python3 en/construye.py           # the viewers
+[17] python3 herramientas/trazar.py      # los paneles con la salida real⟹python3 en/construye.py --antt    # the panels with the real output

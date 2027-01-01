@@ -1,0 +1,24 @@
+>Lo que corre<⟹>What runs<
+>con una entrada concreta<⟹>with one specific input<
+>Lo que se demuestra<⟹>What is proved<
+>para cualquier entrada<⟹>for any input<
+>Contrato<⟹>Contract<
+>Sumar, dividir, indexar<⟹>Adding, dividing, indexing<
+>Prestar y cambiar valores<⟹>Lending and changing values<
+>Recorrer, y tipos con reglas<⟹>Loops, and types with rules<
+>Hilos, ficheros, punteros<⟹>Threads, files, pointers<
+>sin comprobaciones al ejecutar · 3, 5<⟹>no checks at runtime · 3, 5<
+>un dueño, un escritor · 7, 12<⟹>one owner, one writer · 7, 12<
+>bucles y struct · 9, 11<⟹>loops and structs · 9, 11<
+>el mundo de fuera · 13, 14<⟹>the outside world · 13, 14<
+>Una meta por operación<⟹>One goal per operation<
+>Especificaciones en AnTT<⟹>Specifications in AnTT<
+>Invariante, medida, inducción<⟹>Invariant, measure, induction<
+>El historial y los niveles<⟹>The history and the levels<
+>omega y grind las cierran · 5, 8<⟹>omega and grind close them · 5, 8<
+>qué se quiere, no cómo · 6<⟹>what you want, not how · 6<
+>lo que no cambia · 9, 10, 11<⟹>what doesn't change · 9, 10, 11<
+>y en qué hay que confiar · 13, 14<⟹>and what you have to trust · 13, 14<
+>La búsqueda binaria, entera<⟹>Binary search, from start to finish<
+>Los dos mundos a la vez: el programa, sus dos promesas, el invariante, la medida y los lemas<⟹>Both worlds at once: the program, its two promises, the invariant, the measure and the lemmas<
+>Capítulo 15<⟹>Chapter 15<

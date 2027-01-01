@@ -1,0 +1,44 @@
+-- Chapter 6: writing specifications.
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌
+from native.Bool use ltb
+from std.Bool use cond
+from std.List use List, [], ◌++◌, ◌∷◌
+from std.Path use refl, ◌≡◌
+
+abbrev pub double : ℕ → ℕ
+double n = n + n
+
+abbrev pub above : ℕ → List ℕ → ℕ
+above _ [] = 0
+above limit (x ∷ rest) = cond (ltb limit x) 1 0 + above limit rest
+
+abbrev pub below : ℕ → List ℕ → List ℕ
+below _ [] = []
+below limit (x ∷ rest) = cond (ltb x limit) [ x ] [] ++ below limit rest
+
+abbrev pub total : List ℕ → ℕ
+total [] = 0
+total (x ∷ rest) = x + total rest
+
+abbrev pub largest : List ℕ → ℕ
+largest [] = 0
+largest (x ∷ rest) = cond (ltb x (largest rest)) (largest rest) x
+
+pub double-of-21 : double 21 ≡ 42
+double-of-21 = refl
+
+pub two-above : above 5 [ 3, 8, 5, 9 ] ≡ 2
+two-above = refl
+
+pub the-ones-below : below 5 [ 3, 8, 1, 9 ] ≡ [ 3, 1 ]
+the-ones-below = refl
+
+pub total-of-three : total [ 10, 20, 12 ] ≡ 42
+total-of-three = refl
+
+pub largest-of-four : largest [ 3, 8, 5, 9 ] ≡ 9
+largest-of-four = refl
+
+-- Answer 6.5: subtraction stops at 0.
+pub subtraction-stops : (3 - 5) + 5 ≡ 5
+subtraction-stops = refl

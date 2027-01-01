@@ -1,0 +1,29 @@
+# Lo que se ha adaptado en vez de traducir, y por qué. Formato de compara.py: «archivo inglés | qué | por qué».
+# Con «qué» = una de las cuentas de compara.py (cifras, párrafos…), esa cuenta deja de comprobarse en ese capítulo; con «texto», solo se anota.
+# Cuando Tony corrija el español, se borra la línea que empiece por «Corregido un error del original».
+index.md | texto | Se explica una vez qué quiere decir «Mirar y ver», y que la cita es la de la edición en español.
+00-how-to-read.md | texto | Se dice que AnTT comprobó las definiciones y las demostraciones de la edición en español, y que las inglesas son las mismas con otros nombres (también en 17-checks.md).
+00-how-to-read.md | texto | Corregido un error del original: no todos los bloques de AnTT han pasado por AnTT (los que piden el compilador, no), ni todos los programas propios tienen su versión en Rust (faltan cuatro).
+01-what-it-is.md | texto | Corregido un error del original: el libro de Lean no acaba diciendo que comprobar es más fácil que encontrar, sino que Lean no adivina teoremas: comprueba los que alguien sabe demostrar.
+01-what-it-is.md | texto | El pie de la figura: en gris va «el paso que no está demostrado». AnTT va en vino y también hay que confiar en él (capítulo 14).
+02-installing.md | texto | Corregidos errores del original: los bloques de AnTT que mencionan needs, given o known no se han podido comprobar; y la etapa 3 no es «rápida de construir», sino lo bastante rápida para ejecutar el optimizador.
+03-dialect.md | texto | Corregidos errores del original: el dialecto se comporta como un programa de desarrollo de Rust (el optimizado no se detiene); casi siempre, no siempre, se demuestra sin escribir nada; las cuatro líneas son solo el principio de la salida; y normalize no cuenta palabras, las limpia.
+03-dialect.md | texto | «1,5 veces más rápido» → «1.5 times as fast as», que es lo que dicen sus autores.
+04-contracts.md | texto | Corregido un error del original: 255 sí es el máximo cuando x o y valen 255 (511 de las 65 536 parejas).
+05-operators.md | texto | Corregidos errores del original: el lema medio habla de la suma y de la promesa below_end, no de «las dos últimas metas»; y al dividir con signo, también hay que demostrar que el cociente cabe.
+06-specifications.md | texto | Corregido un error del original: «above limit xs» y «el mayor de la lista» no son dos maneras de decir lo mismo. El ejemplo de definir es largest xs.
+07-references.md | texto | Corregidos errores del original: las profecías las llevó a Rust RustHorn, y RustHornBelt demostró que valen también con código unsafe; y la etiqueta que se ha visto es grind_qf, no grind.
+08-goals.md | texto | Corregido un error del original: el capítulo 3 ya tenía un bucle. Los que iban de arriba abajo son los programas demostrados.
+09-loops.md | texto | Corregidos errores del original: count ≤ length readings es verdad en todas las vueltas, pero sola no se conserva (ejercicio 2); con n = 0, el bucle de Collatz no acaba nunca (ejercicio 4) y en Rattle habría que demostrar además que 3n + 1 cabe. Y se dice que falta la otra rama del paso 2.
+10-induction.md | texto | Corregido un error del original: dos listas distintas pueden medir lo mismo.
+11-invariants.md | texto | Corregido un error del original: derive(Drop) solo había salido una vez. Y se avisa de que el visualizador enseña el invariante desde el principio, para simplificar.
+12-linear.md | texto | Corregido un error del original: un pánico no deshace lo hecho; sale de las llamadas y destruye sus valores (también en 16-cheat-sheet.md).
+13-threads-io.md | texto | El texto del visualizador es «hey!», no «hola»: también son 4 bytes, y el sistema acepta 3.
+14-trust.md | texto | Corregidos errores del original: el libro de Lean no termina con el núcleo (es el capítulo 24 de 27); y quien recomienda evitar unsafe con índices o Slot es la guía para agentes, no la guía.
+15-project.md | texto | Se aclara que también hay un lema para la entrada y otro para la salida, y que de los dos casos de la medida se enseña uno.
+15-project.md | texto | Corregido un error del original: con usize de 64 bits, low + high cabe siempre. El fallo es de los índices de Java, de 32 bits.
+16-cheat-sheet.md | texto | El desplazamiento tampoco puede ser negativo, como dice el capítulo 5.
+17-checks.md | texto | Adaptado: las definiciones inglesas están en en/antt/src y no se han vuelto a pasar por AnTT. Sobra la frase de que «calculado» traduce computed.
+17-checks.md | texto | Corregidos errores del original: el capítulo 3 cita un programa, no dos; y cuatro programas propios no están en programas.rs. Se dice desde qué carpeta se repiten las órdenes.
+10-induction-1 | texto | Corregido un error del original: en el panel se ve total ys ≡ 0 + total ys, no 0 + s = s.
+Induction.antt | texto | El comentario de total-zero hablaba de otro lema.

@@ -1,0 +1,62 @@
+-- Chapter 9: the obligations of the loop in `count_above`, stated by hand.
+from Prim.Native.Nat use max, ℕ, ◌+◌, ◌<◌, ◌≤◌
+from native.List use length
+from std.List use List, [], append_assoc, ◌++◌, ◌∷◌
+from std.Path use ◌≡◌
+from book.Specifications use above, below, largest, total
+
+-- The invariant: what's been counted plus what's left to count is the total,
+-- and what's been counted plus what remains is never more than the length.
+abbrev pub Invariant : (limit : ℕ) (readings : List ℕ) (count : ℕ) (remaining : List ℕ) → Type 0
+Invariant limit readings count remaining =
+    (count + above limit remaining ≡ above limit readings)
+    × (count + length remaining ≤ length readings)
+
+-- 1. It holds on entry.
+pub on-entry : (limit : ℕ) (readings : List ℕ) → Invariant limit readings 0 readings
+on-entry limit readings = (grind, omega)
+
+-- 2. If it holds before a pass, it holds after it.
+pub preserved-yes : (limit : ℕ) (readings : List ℕ) (count x : ℕ) (rest : List ℕ)
+    → Invariant limit readings count (x ∷ rest)
+    → limit < x
+    → Invariant limit readings (count + 1) rest
+preserved-yes limit readings count x rest inv greater = (grind, omega)
+
+pub preserved-no : (limit : ℕ) (readings : List ℕ) (count x : ℕ) (rest : List ℕ)
+    → Invariant limit readings count (x ∷ rest)
+    → x ≤ limit
+    → Invariant limit readings count rest
+preserved-no limit readings count x rest inv smaller = (grind, omega)
+
+-- 3. On exit, nothing remains, and the invariant is the `ensures`.
+pub on-exit : (limit : ℕ) (readings : List ℕ) (count : ℕ)
+    → Invariant limit readings count []
+    → count ≡ above limit readings
+on-exit limit readings count inv = grind
+
+-- And the addition doesn't overflow: `count + 1` is never more than the length, which fits in a `usize`.
+pub no-overflow : (limit : ℕ) (readings : List ℕ) (count x : ℕ) (rest : List ℕ) (cap : ℕ)
+    → Invariant limit readings count (x ∷ rest)
+    → length readings < cap
+    → count + 1 < cap
+no-overflow limit readings count x rest cap inv fits = omega
+
+-- The other two invariants in the table, and the one from Exercise 1.
+pub adding : (items : List ℕ) (sum x : ℕ) (rest : List ℕ)
+    → sum + total (x ∷ rest) ≡ total items → (sum + x) + total rest ≡ total items
+adding items sum x rest inv = omega
+
+pub filtering-yes : (limit : ℕ) (items kept : List ℕ) (x : ℕ) (rest : List ℕ)
+    → kept ++ below limit (x ∷ rest) ≡ below limit items
+    → x < limit
+    → (kept ++ [ x ]) ++ below limit rest ≡ below limit items
+filtering-yes limit items kept x rest inv smaller = grind append_assoc
+
+pub largest-on-entry : (items : List ℕ) → max 0 (largest items) ≡ largest items
+largest-on-entry items = omega
+
+pub largest-preserved : (items : List ℕ) (best x : ℕ) (rest : List ℕ)
+    → max best (largest (x ∷ rest)) ≡ largest items
+    → max (max best x) (largest rest) ≡ largest items
+largest-preserved items best x rest inv = grind

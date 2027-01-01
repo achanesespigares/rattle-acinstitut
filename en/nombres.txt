@@ -1,0 +1,70 @@
+# Los nombres propios de los programas del libro, «español⟹inglés», uno a uno. Con [NN] delante, solo en ese capítulo.
+# codigo.py los cambia en los bloques de los capítulos, en las definiciones de AnTT, en el programa de Rust y en lo que grabó AnTT.
+# Para AnTT (y para Rust) es el mismo programa: un cambio de nombres no cambia lo que se demuestra. Se comprueba que sea uno a uno.
+# ── los módulos
+libro⟹book
+Contratos⟹Contracts
+Especificaciones⟹Specifications
+Metas⟹Goals
+Bucles⟹Loops
+Induccion⟹Induction
+Proyecto⟹Project
+# ── 04 · Contratos
+ejemplo⟹larger-example
+no-baja⟹at-least-both
+es-uno-de-los-dos⟹is-one-of-the-two
+solo-puede-ser-ese⟹no-other-maximum
+uno⟹one
+edad⟹age
+raiz⟹root
+no_pasa_de_x⟹at_most_x
+no_pasa_de_y⟹at_most_y
+es_uno⟹is_one
+# ── 05 · Operadores
+lista⟹items
+mitades⟹halves
+medio⟹midpoint
+# ── 06 · Especificaciones
+doble-de-21⟹double-of-21
+dos-por-encima⟹two-above
+los-de-debajo⟹the-ones-below
+suma-de-tres⟹total-of-three
+mayor-de-cuatro⟹largest-of-four
+la-resta-se-para⟹subtraction-stops
+# ── 08 · Metas
+rama-si⟹branch-yes
+rama-no⟹branch-no
+va⟹taken
+rama⟹branch
+sube⟹up
+baja⟹down
+una⟹one
+otra⟹other
+cabe-la-diferencia⟹difference-fits
+# ── 09 · Bucles
+Invariante⟹Invariant
+queda⟹remaining
+al-entrar⟹on-entry
+se-conserva-si⟹preserved-yes
+se-conserva-no⟹preserved-no
+mayor⟹greater
+menor⟹smaller
+al-salir⟹on-exit
+no-desborda⟹no-overflow
+tope⟹cap
+cabe⟹fits
+sumar⟹adding
+filtrar-si⟹filtering-yes
+mayor-entra⟹largest-on-entry
+mayor-se-conserva⟹largest-preserved
+# ── 10 · Inducción
+vacia⟹empty
+paso⟹step
+total-cero⟹total-zero
+# ── 11 · Invariantes (raro no es «odd», que aquí es impar)
+sigue-par⟹still-even
+par⟹even
+suma-de-pares⟹sum-of-evens
+raro⟹strange
+# ── el programa de Rust
+middle_mal⟹middle_bad

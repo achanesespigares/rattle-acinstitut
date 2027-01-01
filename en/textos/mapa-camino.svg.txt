@@ -1,0 +1,13 @@
+>Tu código<⟹>Your code<
+>Frontal<⟹>Front end<
+>Tus demostraciones<⟹>Your proofs<
+>.rt, con contratos<⟹>.rt, with contracts<
+>traduce<⟹>translates<
+>qué significa<⟹>what it means<
+>y las que genera<⟹>and the ones the<
+>el compilador<⟹>compiler generates<
+>Ejecutable x86-64<⟹>x86-64 executable<
+>AnTT comprueba<⟹>AnTT checks<
+>con el mismo significado<⟹>with the same meaning<
+>que MIR cumple el contrato,<⟹>that MIR meets the contract.<
+>y si no, no hay ejecutable<⟹>If not, there's no executable<
