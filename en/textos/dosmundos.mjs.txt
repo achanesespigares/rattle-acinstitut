@@ -1,0 +1,28 @@
+aria-label="Paso anterior"⟹aria-label="Previous step"
+>Paso ▶<⟹>Step ▶<
+>Reproducir<⟹>Play<
+title="Pantalla completa, para clase">Proyectar<⟹title="Full screen, for class">Present<
+> Modo predicción<⟹> Prediction mode<
+<span>Lo que corre</span>⟹<span>What runs</span>
+>Lo que se demuestra<⟹>What is proved<
+>para cualquier entrada<⟹>for any input<
+"con " + D.entrada⟹"with " + D.entrada
+"Lo que dice AnTT"⟹"What AnTT says"
+"salida real, recortada"⟹"real output, trimmed"
+"líneas " + a + " a " + b : "línea " + a⟹"lines " + a + " to " + b : "line " + a
+"¿Qué cambiará en los paneles? Piénsalo y pulsa **Paso ▶**."⟹"What will change in the panels? Think about it and press **Step ▶**."
+¿Qué valores habrá?⟹What values will there be?
+¿Qué se sabrá? ¿Qué faltará?⟹What will we know? What will be missing?
+"Esta línea no se ejecuta: el contrato no llega al programa."⟹"This line doesn't run: the contract never makes it into the executable."
+>Lo que se sabe<⟹>What we know<
+>Nada todavía.<⟹>Nothing yet.<
+>Lo que falta por demostrar<⟹>What is left to prove<
+"demostrada"⟹"proved"
+"no se puede demostrar"⟹"can't be proved"
+"abierta"⟹"open"
+>Nada en esta línea.<⟹>Nothing on this line.<
+"Paso " + (k + 1) + " de " + N⟹"Step " + (k + 1) + " of " + N
+textContent = "Reproducir"⟹textContent = "Play"
+textContent = "Pausa"⟹textContent = "Pause"
+"Cargando el visualizador…"⟹"Loading the viewer…"
+"No se ha podido cargar el visualizador ("⟹"The viewer couldn't be loaded ("

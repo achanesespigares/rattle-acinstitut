@@ -1,0 +1,25 @@
+# los nombres del programa, los mismos que en en/nombres.txt (construye.py comprueba que es el programa español con esos nombres)
+from libro.Contratos use larger⟹from book.Contracts use larger
+from libro.Especificaciones use total⟹from book.Specifications use total
+# AnTT escribe «(computed: …)»: en español se traduce, aquí se deja como es
+(calculado: \1)⟹(computed: \1)
+"Aceptado: no queda ninguna meta.\n"⟹"Accepted: there are no goals left.\n"
+"código", cod⟹"code", cod
+"08-metas-1", "La meta de max, a mano"⟹"08-goals-1", "The goal for max, by hand"
+"Dentro de los puntos de interrogación está lo que falta. AnTT contesta qué se sabe y qué se pide en cada uno."⟹"The question marks stand for what's missing. For each one, AnTT answers with what's known and what has to be proved."
+"returns x y r rama = ?\n"⟹"returns x y r branch = ?\n"
+"Un `?` es un hueco. Encima de `⊢` está lo que se sabe. `rama` cuenta lo que pasó en el `if`: o bien `x < y` y el resultado es `y`, o bien `y ≤ x` y es `x`."⟹"A `?` is a hole. Above `⊢` is what's known. `branch` records what happened in the `if`: either `x < y` and the result is `y`, or `y ≤ x` and it's `x`."
+returns x y r rama = elim rama [\n    inl sube ↦ ?una\n  | inr baja ↦ ?otra ]\n⟹returns x y r branch = elim branch [\n    inl up ↦ ?one\n  | inr down ↦ ?other ]\n
+"`elim` parte `rama` en sus dos casos, como un `match`. Ahora hay dos huecos con nombre, y en cada uno se sabe **qué** rama se tomó."⟹"`elim` splits `branch` into its two cases, like a `match`. Now there are two holes, each with a name, and in each one we know **which** branch was taken."
+returns x y r rama = elim rama [\n    inl sube ↦ grind\n  | inr baja ↦ ?otra ]\n⟹returns x y r branch = elim branch [\n    inl up ↦ grind\n  | inr down ↦ ?other ]\n
+"`grind` cierra el primero: con `x < y`, `larger x y` es `y`, y `r` también."⟹"`grind` closes the first one: with `x < y`, `larger x y` is `y`, and so is `r`."
+returns x y r rama = elim rama [\n    inl sube ↦ grind\n  | inr baja ↦ grind ]\n⟹returns x y r branch = elim branch [\n    inl up ↦ grind\n  | inr down ↦ grind ]\n
+"Y el segundo. AnTT acepta la definición: esto es una demostración."⟹"And then the second one. AnTT accepts the definition: this is a proof."
+"10-induccion-1", "La suma de dos listas juntas", "inducción"⟹"10-induction-1", "The total of two lists joined together", "induction"
+"Sumar dos listas pegadas da lo mismo que sumarlas por separado. AnTT enseña por qué hace falta la inducción."⟹"Adding up two lists joined together gives the same as adding them up separately. AnTT shows why you need induction."
+"Primer intento: que lo haga la táctica. No puede. Para `omega`, `total xs` es un número desconocido, y propone valores que romperían la igualdad."⟹"For the first try, we let the tactic do it. It can't. To `omega`, `total xs` is an unknown number, and it comes up with values that would break the equality."
+total-append [] ys = ?vacia\ntotal-append (x ∷ xs) ys = ?paso\n⟹total-append [] ys = ?empty\ntotal-append (x ∷ xs) ys = ?step\n
+"Se separan los dos casos de la primera lista. Ahora `total` **puede calcular**: fíjate en las líneas «calculado». La primera meta es 0 + *s* = *s*."⟹"We separate the two cases of the first list. Now `total` **can calculate**: look at the “computed” lines. The first goal is *s* = 0 + *s*."
+"El caso vacío ya está. En el otro, `omega` sigue sin relacionar `total (xs ++ ys)` con `total xs`: eso es justo lo que se quiere demostrar, para una lista más corta."⟹"The empty case is done. In the other one, `omega` still can't connect `total (xs ++ ys)` with `total xs`: that's exactly what we want to prove, for a shorter list."
+"Se llama a la propia demostración con `xs`, que es más corta. `ih` es la **hipótesis de inducción**, y aparece entre lo que se sabe."⟹"The proof calls itself with `xs`, which is shorter. `ih` is the **induction hypothesis**, and it shows up among the things we know."
+"Con ese hecho en la mano, queda una suma: `omega` la cierra. Dos líneas demuestran el resultado para todas las listas."⟹"With that fact in hand, only an addition is left: `omega` closes the goal. Two lines prove the result for every list."

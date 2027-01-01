@@ -4,3 +4,5 @@ _templates/
 __pycache__/
 .DS_Store
 vista/
+# la edición en inglés, montada (en/construye.py)
+en/_obra/
